@@ -322,6 +322,8 @@ Include `rpgtiles.px.js` first (it reuses the tavern's keys and floor), then `rp
 
 Characters: the `crown: true` option adds a gold crown; presets `king`, `queen`, `guard`, `maid` and `merchant` join the heroes and villains (`docs/royals.png`).
 
+More characters: the `hat: true` option adds a tall pointed hat (color role `hat`: hat, shade, band). Presets `wizard` (ally), and villains `witch`, `lich`, `orc`, `bandit`, `darkelf` (`docs/villains2.png`; scene `examples/rogues.px.js`).
+
 ## Beasts (rpgbeasts.px.js)
 
 Include `rpgmonsters.px.js` first, then `rpgbeasts.px.js`. Same rules as the monsters: they face left (flip x for right), and each gives `mon_<name>` plus `mon_<name>_flash` for hits.
