@@ -1,6 +1,6 @@
 ---
 name: rpg-walk-sprite
-description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item, plus matching tile sets to build places for them: a tavern interior (floor, walls, animated fireplace, bar, tables, barrels) an outdoor village (grass, paths, cobbles, animated water, houses, trees, well, market stall, fences) and an evil town at night (gothic spires, cathedral, crooked houses, poison and lava pools, graves, skull pikes, cauldron, braziers, rune circle) (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
+description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (heroes Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight; villains necromancer, dark knight, vampire, goblin, cultist) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item, plus matching tile sets to build places for them: a tavern interior (floor, walls, animated fireplace, bar, tables, barrels) an outdoor village (grass, paths, cobbles, animated water, houses, trees, well, market stall, fences) and an evil town at night (gothic spires, cathedral, crooked houses, poison and lava pools, graves, skull pikes, cauldron, braziers, rune circle) (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
 ---
 
 # RPG walk sprites
@@ -241,3 +241,11 @@ scene("dark", { w: 384, h: 320, bg: "#17120f" },
 
 Helpers for new pieces: `drkSpireRoof(c, cx, top, bot, half)`, `drkLancet(c, x, y, w, h, keys)`,
 `drkStones(c, x, y, w, h)`, `drkPinnacle`, `drkHouse(c, W, { glow, lean })`.
+
+## Villains
+
+Presets `necromancer` (hooded, pale, red eyes, green magic), `darkknight` (black plate, horns,
+red cape, twin blades), `vampire` (crimson coat, cape, pointed ears), `goblin` (green skin, knife,
+loot sack) and `cultist` (faceless red hood). They use two options any character can take:
+`hood: true` (a hood in the cloak colors that hides the hair and shadows the face) and
+`horns: true` (color role `horns`). Example: `rpgChar("boss", { preset: "darkknight", colors: { cloak: ["#3a6", "#264", "#132"] } })`.

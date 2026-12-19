@@ -8,6 +8,8 @@ mix-and-match hair, ears, outfits, scarves, cloaks, weapons and bags. Matching t
 
 ![The presets](docs/party.png)
 
+![Villains](docs/villains.png)
+
 ![A tavern built from the tile library](docs/tavern.png)
 
 ![A village built from the outdoor tiles](docs/village.png)
