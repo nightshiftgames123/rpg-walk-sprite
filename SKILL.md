@@ -290,6 +290,16 @@ move loop) and `mon_<m>_flash` (white silhouette, for hits): `slime` 24x21 (also
 `item_potion`, `item_key`, `item_gem`, `item_sword`. Effects: `fx_poof` (death puff), `fx_orb`,
 `fx_fireball`, `fx_sparkle`. Own keys are Cyrillic; shared ones match the other libs.
 
+## Forest, snow and desert (rpgbiomes.px.js)
+
+Include `rpgvillage.px.js` first (shared noise, grass, dirt, water, trees), then `rpgbiomes.px.js`.
+
+- `bioGroundStamp(name, map, { seed })` paints a ground from strings, one char per 32 px cell: `s` snow, `i` ice, `d` sand, `f` forest floor, `p` dirt path, `w` water (put `vilWaterStamps(map)` before it). Higher ground (snow, forest) casts a lip onto lower ground (sand, path, then ice and water). Single tiles: `bio_snow_0/1`, `bio_ice_0/1`, `bio_sand_0/1`, `bio_forest_0/1`.
+- Forest: `bio_oak` 72x92, `bio_log`, `bio_mushrooms`, `bio_fern`, `bio_rock_moss`, `bio_campfire` (animated), `bio_tent`, `bio_bedroll`.
+- Snow: `bio_pine_snow`, `bio_tree_bare`, `bio_rock_snow`, `bio_snowman`, `bio_ice_crystal`, `bio_drift`.
+- Desert: `bio_cactus`, `bio_cactus_small`, `bio_palm` 64x78, `bio_ruin_pillar`, `bio_ruin_arch`, `bio_rock_desert`, `bio_bones`, `bio_obelisk`.
+- `bioShadows([[x, y, rx, ry], ...])` for soft contact shadows. Scenes: `examples/biomes.px.js` has `forest`, `snowfield` and `oasis`.
+
 ## Interiors (rpginterior.px.js)
 
 Include `rpgtiles.px.js` first (it reuses the tavern's keys and floor), then `rpginterior.px.js`. Same 32 px grid, walls 32x64.
