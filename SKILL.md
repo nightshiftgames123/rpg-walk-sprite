@@ -296,6 +296,12 @@ move loop) and `mon_<m>_flash` (white silhouette, for hits): `slime` 24x21 (also
 `item_potion`, `item_key`, `item_gem`, `item_sword`. Effects: `fx_poof` (death puff), `fx_orb`,
 `fx_fireball`, `fx_sparkle`. Own keys are Cyrillic; shared ones match the other libs.
 
+## Pixel font (rpgfont.px.js)
+
+`include("../lib/rpgfont.px.js")` gives a 5x7 bitmap font (A-Z, 0-9 and `. , ! ? : ' - + / % ( ) " × < > *`; lower case is drawn as capitals).
+`rpgText(x, y, "FIGHT", "#fff3b0", { shadow: "#1d120c", align: "center", scale: 1 })` returns a scene item; `rpgTextWidth(str, scale)` measures it.
+Use `×` for counts ("×3"). The `font_sheet` sprite shows every glyph (docs/font_sheet.png); the hud scene uses it for button labels and party names.
+
 ## Icons, interface and effects (rpgui.px.js)
 
 Include `rpgmonsters.px.js` first, then `rpgui.px.js`.

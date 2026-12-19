@@ -5,6 +5,7 @@ include("../lib/rpgbiomes.px.js")
 include("../lib/rpgmonsters.px.js")
 include("../lib/rpgbeasts.px.js")
 include("../lib/rpgui.px.js")
+include("../lib/rpgfont.px.js")
 for (const n of ["lorian", "benja", "lyra", "eldrin"]) rpgChar(n, { preset: n, anims: ["attack", "cast", "idle"] })
 
 const G = ["ffffffffffffff", "ffffffffffffff", "fffffppppfffff", "ffffppppppffff", "fffppppppppfff", "fffppppppppfff", "ffffpppppppfff", "ffffffpppfffff", "ffffffffffffff", "ffffffffffffff"]
@@ -26,5 +27,9 @@ scene("hud", { w: 448, h: 320, bg: "#0e140e" },
   ...BAG.map((b, i) => stamp(i === 6 ? "ui_slot_selected" : "ui_slot", 328 + (i % 4) * 28, 18 + Math.floor(i / 4) * 28)),
   ...BAG.map((b, i) => stamp(b === "key" ? "item_key" : "icon_" + b, 330 + (i % 4) * 28 + (b === "key" ? 1 : 0), 20 + Math.floor(i / 4) * 28 + (b === "key" ? 4 : 0))),
   stamp("ui_cursor", 394, 60),
-  uiBox(320, 164, 124, 40, "paper"), stamp("icon_potion_red", 328, 176), stamp("icon_coins", 382, 176), stamp("ui_star", 412, 178),
-  uiBox(312, 264, 132, 52), stamp("ui_button", 322, 272), stamp("ui_button_pressed", 384, 272), stamp("ui_button", 322, 294), stamp("ui_button", 384, 294), stamp("ui_next", 430, 302))
+  uiBox(320, 164, 124, 40, "paper"), stamp("icon_potion_red", 328, 176), stamp("icon_coins", 382, 176),
+  uiBox(312, 264, 132, 52), stamp("ui_button", 322, 272), stamp("ui_button_pressed", 384, 272), stamp("ui_button", 322, 294), stamp("ui_button", 384, 294), stamp("ui_next", 430, 302),
+  rpgText(346, 277, "FIGHT", "#fff3b0", { shadow: "#1d120c", align: "center" }), rpgText(408, 278, "MAGIC", "#f2c94c", { shadow: "#1d120c", align: "center" }),
+  rpgText(346, 299, "ITEM", "#fff3b0", { shadow: "#1d120c", align: "center" }), rpgText(408, 299, "RUN", "#fff3b0", { shadow: "#1d120c", align: "center" }),
+  rpgText(346, 172, "×3", "#4d3020"), rpgText(398, 172, "120", "#4d3020"), rpgText(382, 190, "POTION", "#6e4528", { align: "center" }),
+  ...["LORIAN", "BENJA", "LYRA", "ELDRIN"].map((n, i) => rpgText(41 + i * 73, 255, n, "#fff3b0", { shadow: "#1d120c", align: "center" })))
