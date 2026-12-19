@@ -26,6 +26,10 @@ mix-and-match hair, ears, outfits, scarves, cloaks, weapons and bags. Matching t
 
 ![All animations](docs/showcase.png)
 
+## Play the demo game
+
+`game/` holds Spires of Night, a small action RPG built only from this library. Serve the folder (`python3 -m http.server` in `game/`) and open `index.html`. Rebuild its art with `node game/build/build.js`.
+
 ## Install
 
 Needs the pxl skill next to it:
