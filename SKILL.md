@@ -290,6 +290,18 @@ move loop) and `mon_<m>_flash` (white silhouette, for hits): `slime` 24x21 (also
 `item_potion`, `item_key`, `item_gem`, `item_sword`. Effects: `fx_poof` (death puff), `fx_orb`,
 `fx_fireball`, `fx_sparkle`. Own keys are Cyrillic; shared ones match the other libs.
 
+## Interiors (rpginterior.px.js)
+
+Include `rpgtiles.px.js` first (it reuses the tavern's keys and floor), then `rpginterior.px.js`. Same 32 px grid, walls 32x64.
+
+- Castle: `int_floor_marble_0/1`, `int_carpet` and `int_carpet_end` (red runner, tiles top to bottom), walls `int_wall_castle`, `_banner`, `_window` (stained glass), `_torch` (animated), `int_throne` 44x58, `int_pillar` 24x84, `int_armor`, `int_candelabra` (animated).
+- Home: walls `int_wall_home`, `_window` (curtains), `_picture`; `int_bed`, `int_wardrobe`, `int_bookshelf`, `int_table_round`, `int_chair`, `int_plant`, `int_rug_round`.
+- Shop: `int_counter` (tile it), `int_shelf_potions`, `int_weapon_rack`, `int_shield_wall`, `int_sack`, `int_scales`.
+- `intRoom(cols, rows, walls, "castle" | "home")` lays floor and walls (walls[x]: wall, window, banner, torch, picture, door); `intShadows([[x, y, rx, ry], ...])` adds soft contact shadows.
+- Scenes: `examples/throne.px.js` has `throne` (the court receives the party) and `shop`.
+
+Characters: the `crown: true` option adds a gold crown; presets `king`, `queen`, `guard`, `maid` and `merchant` join the heroes and villains (`docs/royals.png`).
+
 ## Beasts (rpgbeasts.px.js)
 
 Include `rpgmonsters.px.js` first, then `rpgbeasts.px.js`. Same rules as the monsters: they face left (flip x for right), and each gives `mon_<name>` plus `mon_<name>_flash` for hits.
