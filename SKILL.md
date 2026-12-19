@@ -1,0 +1,119 @@
+---
+name: rpg-walk-sprite
+description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl, from a short description of hair, clothes, cloak, weapon and back item. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
+---
+
+# RPG walk sprites
+
+This skill draws a whole walking character from code: one call gives four 4-frame walk
+animations and a 4x4 sheet. It runs on the **pxl** skill (`~/.claude/skills/pxl`), so read
+that skill's SKILL.md if you need to change the drawing itself.
+
+`PXL` below means `node ~/.claude/skills/pxl/bin/pxl.js`.
+`LIB` means `~/.claude/skills/rpg-walk-sprite/lib/rpgchar.px.js` (absolute path).
+
+## Workflow
+
+1. Write `hero.px.js` in the user's project:
+   ```js
+   include("/home/you/.claude/skills/rpg-walk-sprite/lib/rpgchar.px.js")   // LIB, written as a full absolute path
+   rpgChar("hero", { back: "lute", weapon: "dagger" })
+   ```
+   That one call makes every animation below.
+2. `PXL build hero.px.js`
+3. Look at `out/_preview/hero_full.png` (every frame) and the gifs in `out/_preview/`.
+4. Hand over `out/hero_full.png` + `.json` (all animations), `out/hero_sheet.png` (walk only,
+   128x176, RPG Maker layout) or the per-animation strips in `out/anims/`. For a bigger preview to show people, upscale with
+   nearest neighbor: `ffmpeg -i out/hero_sheet.png -vf scale=iw*4:ih*4:flags=neighbor big.png`.
+
+## Options
+
+```js
+rpgChar(name, {
+  back: "lute" | "sword" | "none",      // item on the back (default "lute")
+  weapon: "dagger" | "none",            // curved dagger, reverse grip (default "dagger")
+  cloak: true | false,                  // ragged hooded cloak and mantle (default true)
+  anims: ["walk", "idle", "attack", "cast", "hurt", "death"],
+  fps: { walk: 8, idle: 4, attack: 10, cast: 8, hurt: 10, death: 8 },
+  outline: "#1d120c",
+  colors: {                             // hex, light -> dark; any role can be left out
+    hair: [mid, dark, light], skin: [lit, shadow], eyes: [iris, pupil],
+    cloak: [light, mid, dark], tunic: [light, dark], leather: [light, dark],
+    pants: [light, dark], boots: [light, dark], trim: [gold, goldDark],
+    blade: [light, dark], wood: [light, mid, dark], magic: [sparkle],
+  },
+})
+```
+
+It makes these anims, 4 frames each, for every direction D in down, up, left, right:
+
+| Anim | Name | fps | Notes |
+|---|---|---|---|
+| walk | `<name>_walk_D` | 8 | pass, step, pass, other step |
+| idle | `<name>_idle_D` | 4 | breathing bob, cloak sway |
+| attack | `<name>_attack_D` | 10 | wind-up, slash with a white arc, follow-through, recover |
+| cast | `<name>_cast_D` | 8 | hands raise, sparkles (`magic` color) |
+| hurt | `<name>_hurt_D` | 10 | white hit-flash, knock-back, shake, settle; eyes shut |
+| death | `<name>_death` | 8 | side view only, 60 px wide strip, falls back and stays down (`loop: false`) |
+
+Sheets: `<name>_sheet` (walk only, rows down/up/left/right) and `<name>_full` (one row per
+anim and direction, in the order walk, idle, attack, cast, hurt x down, up, left, right).
+Options: `anims: ["walk", "idle"]` builds only those; `fps: { attack: 12 }` changes speeds.
+Several heroes can share one file; colors are applied per character with `swap`, so they never
+clash. See `examples/lorian.px.js` (the default look) and `examples/variants.px.js`.
+
+## The style (learned from reference/lorian_reference.jpg)
+
+Keep new parts consistent with these rules:
+
+- **Proportions**: chibi. Head about 19x16 px of a 42 px body (more than a third), big messy hair,
+  face 14 px wide, eyes 2x2 (dark lash row over iris), tiny mouth. Body 12 px wide, legs 4 px wide.
+- **Frames**: 30x42 drawn + 1 px dark brown outline = 32x44. Feet on the bottom row.
+- **Sheet rows**: down (front), up (back), left, right. Right is the left view mirrored.
+- **Walk cycle** (4 frames): 0 pass, 1 step, 2 pass, 3 other step. On pass frames the body rises
+  1 px; on step frames, front/back views raise one boot 2 px and drop the other 1 px; side views
+  spread the legs and swing the near arm against the near leg. The cloak hem flaps 1 px.
+- **Light** from the top left: right side of hair, face and cloak one shade darker; highlights
+  are short arcs on the hair crown.
+- **Palette**: 2-3 shades per material, muted earthy colors (olive, brown, mauve) with gold
+  trim as the one bright accent. Inner separations (arm vs. vest) use the outline color `k`.
+- **Ragged cloak**: zig-zag hem, 3 px teeth.
+
+## Adding an animation
+
+Every animation is a list of **poses** in `RPG_ANIMS` (in `LIB`): one `front` list (the back
+view mirrors it automatically) and one `side` list (facing left; right is flipped).
+
+- Front pose: `dy` (body bob), `feet: [leftY, rightY]` (40 = on the ground), `hands: [[x, y],
+  [x, y]]` (viewer-left, viewer-right; the right one holds the weapon; a hand above y 22 is drawn
+  in front of the head), `blade: "down" | "up"`, `eyes: "open" | "shut"`, `flap` (cloak hem),
+  `fx: { cx, cy, r, a0, a1, faint }` (slash arc, degrees, 0 = right, 90 = down),
+  `sparks: [[x, y], ...]`.
+- Side pose: `dy`, `near`/`far` (foot x of each leg), `hand: [x, y]`, `blade: "down" | "up" | "fwd"`,
+  `eyes`, `flap`, `fx`, `sparks`.
+
+So a new move (bow shot, block, jump, sit, wave) is a new entry:
+```js
+RPG_ANIMS.wave = { fps: 6,
+  front: [0, 1, 2, 3].map((f) => fp({ hands: [[7, 26], [25, f % 2 ? 12 : 15]] })),
+  side: [0, 1, 2, 3].map((f) => spo({ hand: [6, f % 2 ? 14 : 17] })) }
+rpgChar("hero", { anims: ["walk", "wave"] })
+```
+It can live in the user's own file (after the `include`) or be added to `LIB` for everyone.
+Hurt and death are made differently: they stamp a hurt-pose part (`_<name>_hurt_<view>`) with
+offsets, a white `swap` for the flash, and `rot` for the fall.
+
+## Extending the generator
+
+All drawing is in `LIB`, one function per view: `rpgDrawFront`, `rpgDrawBack`, `rpgDrawSide`,
+with shared `rpgHairBack`, `rpgBackItem`, `rpgCloakDrape`, `rpgLegsFront`. Each draws with a
+pen `P` from `rpgPen(c, dy)`, where `dy` is the walk bob, and has `r p l e poly g` plus mirrored
+`sr sp sg` (drawn on both sides of the center line). Coordinates are in the 30x42 frame.
+
+- **New back item or weapon**: add a branch in `rpgBackItem` (or next to the dagger code) for
+  each of the three views, and document the new value above.
+- **New hairstyle**: add an option and branch in `rpgHairBack` and the bangs/side-lock code of
+  each view.
+- **New color role**: add keys to the `pal` call and to `RPG_ROLES`.
+- Change one thing, rebuild, check the sheet preview, and `PXL ascii file.px.js <name>_down` for
+  exact pixels.
