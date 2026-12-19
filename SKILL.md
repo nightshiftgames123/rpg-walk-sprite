@@ -290,6 +290,14 @@ move loop) and `mon_<m>_flash` (white silhouette, for hits): `slime` 24x21 (also
 `item_potion`, `item_key`, `item_gem`, `item_sword`. Effects: `fx_poof` (death puff), `fx_orb`,
 `fx_fireball`, `fx_sparkle`. Own keys are Cyrillic; shared ones match the other libs.
 
+## Beasts (rpgbeasts.px.js)
+
+Include `rpgmonsters.px.js` first, then `rpgbeasts.px.js`. Same rules as the monsters: they face left (flip x for right), and each gives `mon_<name>` plus `mon_<name>_flash` for hits.
+
+- `rat` 24x14, `wolf` 36x26, `snake` 30x18, `mushroom` 22x24 (hopping toadstool), `imp` 26x28 (flying, with a trident), `mimic` 28x26 (a chest that opens to bite), `golem` 36x42 (stone, glowing rune core), `wraith` 32x40 (hooded, with a scythe), `dragon` 76x62 (boss, beating wings, embers).
+- `fx_breath` 40x18: the dragon's fire, flying left.
+- Sheet `beast_tiles`; scene `examples/lair.px.js` (the dragon's lair, `docs/lair.png`).
+
 ## A whole game: Spires of Night (game/)
 
 `game/` is a small browser action RPG made only from these libraries, and a worked example of taking the art into a game.
