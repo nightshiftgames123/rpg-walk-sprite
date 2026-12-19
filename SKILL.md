@@ -290,6 +290,16 @@ move loop) and `mon_<m>_flash` (white silhouette, for hits): `slime` 24x21 (also
 `item_potion`, `item_key`, `item_gem`, `item_sword`. Effects: `fx_poof` (death puff), `fx_orb`,
 `fx_fireball`, `fx_sparkle`. Own keys are Cyrillic; shared ones match the other libs.
 
+## Icons, interface and effects (rpgui.px.js)
+
+Include `rpgmonsters.px.js` first, then `rpgui.px.js`.
+
+- 36 item icons, 16x16 with outline (`icon_*`): sword, dagger, axe, hammer, bow, arrow, staff, wand, shield, helmet, armor, boots, ring, amulet, torch, potion_red/blue/green, scroll, book, map, coins, moneybag, gem_blue, gem_red, crystal, bomb, feather, skull, apple, bread, cheese, meat, fish, mushroom, herb. Sheet `icon_tiles`.
+- Interface: `ui_panel` and `ui_panel_paper` (24x24, 9-slice with 8 px corners), `ui_button`, `ui_button_pressed`, `ui_slot`, `ui_slot_selected`, `ui_bar` with 4 px fills `ui_bar_hp/mp/xp`, `ui_cursor`, `ui_next` (animated "more text" arrow), `ui_star`, `ui_mana`. In scenes, `uiBox(x, y, w, h, "dark" | "paper")` paints a panel of any size and `uiBarFill(x, y, w, frac, "hp" | "mp" | "xp")` a filled bar.
+- Effects: `fx_slash`, `fx_hit`, `fx_explosion`, `fx_lightning`, `fx_heal`, `fx_shield`, `fx_levelup`, `fx_ice` (flies left), `fx_dust`. Sheet `ui_tiles`. Scene: `examples/hud.px.js` (a battle with the interface on top).
+
+Timing rule for every animation in the library: use 4, 5, 8, 10 or 20 fps. Those share a 25 ms step, so scenes that mix them loop cleanly; other rates (6, 7, 12...) make pxl cap a scene's GIF at under a second.
+
 ## Forest, snow and desert (rpgbiomes.px.js)
 
 Include `rpgvillage.px.js` first (shared noise, grass, dirt, water, trees), then `rpgbiomes.px.js`.
