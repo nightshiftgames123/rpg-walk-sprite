@@ -336,6 +336,14 @@ Characters: the `crown: true` option adds a gold crown; presets `king`, `queen`,
 
 More characters: the `hat: true` option adds a tall pointed hat (color role `hat`: hat, shade, band). Presets `wizard` (ally), and villains `witch`, `lich`, `orc`, `bandit`, `darkelf` (`docs/villains2.png`; scene `examples/rogues.px.js`).
 
+## Coast and caves (rpgcoast.px.js)
+
+Include after rpgvillage, rpgbiomes, rpgmonsters and rpgbeasts. Own keys are Devanagari letters.
+- Beaches use `bioGroundStamp` with "d" sand and "w" water plus `vilWaterStamps`. Coast props `cst_*`: pier (48x96, runs north into the sea), rowboat (bobs), ship (116x112, sails billow), lighthouse (beam sweeps, glows), net, anchor, rock_surf, shells, starfish, sandcastle, gull (flies left), waves (a foam strip).
+- Caves: `cavGroundStamp(name, map, {seed})` with "c" cave floor, "r" raised rock (dark top with a lit rim and a 14 px cliff face over lower ground), "m" mine dirt and "w" water; `cavShadows`. Tiles cav_floor_0/1 and cav_wall. Props `cav_*`: stalagmite(_small), boulder, crystal and crystal_purple (pulse, glow), ore, mushrooms_glow, rails_h/rails_v, minecart, support (timber frame), lantern (hang it under a support), pickaxe, drip.
+- Creatures (mon_X plus mon_X_flash, face left): crab, merfolk (trident), serpent (58x52, rises from water), troll (club), beetle (crystal back).
+- Scenes: examples/coast.px.js has `harbor` and `mine` (docs/harbor.png, docs/mine.png, docs/coast_tiles.png).
+
 ## Beasts (rpgbeasts.px.js)
 
 Include `rpgmonsters.px.js` first, then `rpgbeasts.px.js`. Same rules as the monsters: they face left (flip x for right), and each gives `mon_<name>` plus `mon_<name>_flash` for hits.
