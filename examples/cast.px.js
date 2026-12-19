@@ -1,9 +1,9 @@
-// The five reference characters, each from its preset.
+// The four reference characters, each from its preset.
 include("../lib/rpgchar.px.js")
-for (const n of ["lorian", "benja", "lyra", "eldrin", "base"]) rpgChar(n, { preset: n })
+for (const n of ["lorian", "benja", "lyra", "eldrin"]) rpgChar(n, { preset: n })
 
 // showcase: one column per character, one row per move
-const CAST = ["lorian", "benja", "lyra", "eldrin", "base"]
+const CAST = ["lorian", "benja", "lyra", "eldrin"]
 const MOVES = [["walk", "down"], ["walk", "left"], ["walk", "up"], ["attack", "right"], ["cast", "down"], ["hurt", "left"]]
 scene("party", { w: 64 + CAST.length * 40, h: MOVES.length * 46 + 14, bg: "#2b2333" },
   (c) => {

@@ -1,6 +1,6 @@
 ---
 name: rpg-walk-sprite
-description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight, a bare base body) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
+description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
 ---
 
 # RPG walk sprites
@@ -34,9 +34,8 @@ The reference characters (sheets in `reference/`) are presets; any option overri
 |---|---|
 | `lorian` | the default: messy brown hair, olive cloak, vest, lute, curved dagger |
 | `benja` | spiky blond hair, big blue scarf, cream shirt, satchel, no weapon |
-| `lyra` | long auburn hair, blue robe with gold trim, violet magic |
+| `lyra` | long auburn hair, open blue coat with gold edges over a dark laced bodice, violet magic |
 | `eldrin` | elf ears, long pale hair, green-gold armor, long embroidered cape, twin blades |
-| `base` | bald bare mannequin: a blank body to design new characters on |
 
 ```js
 rpgChar("eldrin", { preset: "eldrin" })
@@ -51,11 +50,11 @@ by color, so two keys sharing a default would recolor together.
 
 ```js
 rpgChar(name, {
-  preset: "lorian" | "benja" | "lyra" | "eldrin" | "base",
-  hair: "messy" | "spiky" | "long" | "none",
+  preset: "lorian" | "benja" | "lyra" | "eldrin",
+  hair: "messy" | "spiky" | "long",
   hairLen: 31,                          // where long hair ends: 31 = hips, 26 = waist (shows the cape)
   ears: "human" | "elf",
-  outfit: "vest" | "shirt" | "robe" | "armor" | "none",
+  outfit: "vest" | "shirt" | "robe" | "coat" | "armor",   // coat = open robe over a laced bodice
   scarf: true | "big" | false,
   cloakTrim: false,                     // gold embroidery on the cloak (hem band, back emblem)
   back: "lute" | "sword" | "bag" | "none",   // item on the back; bag = satchel at the hip
