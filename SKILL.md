@@ -270,6 +270,12 @@ scene("crypt", { w: 384, h: 288, bg: "#0e0a14" },
 | `dun_pillar` 22x76, `dun_altar` 52x36, `dun_chest`, `dun_chest_open` (glowing gold), `dun_coins` | | furniture and treasure |
 | `dun_skeleton`, `dun_cobweb` (flip for other corners), `dun_puddle`, `dun_blood` | | details |
 
+## More dungeon and town pieces
+
+- Dungeon (`rpgdungeon.px.js`): `dun_coffin`, `dun_sarcophagus`, `dun_portal` (animated rift), `dun_lever_off` / `dun_lever_on`, `dun_treasure`, `dun_statue`, `dun_brazier` (animated), `dun_pit`, `dun_bone_throne`.
+- Town (`rpgvillage.px.js`): `vil_cart`, `vil_statue`, `vil_bench`, `vil_planter`, `vil_signpost`, `vil_city_wall` (tile it), `vil_gate` 96x96 (gatehouse with banners), and animals `vil_chicken`, `vil_cat` (animated).
+- Scenes: `examples/gate_crypt.px.js` has `gate` (a town square inside the walls) and `crypt` (a lich at a portal).
+
 ## Cities
 
 City pieces build larger scenes from the same sets:
