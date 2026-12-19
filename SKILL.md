@@ -53,6 +53,7 @@ by color, so two keys sharing a default would recolor together.
 rpgChar(name, {
   preset: "lorian" | "benja" | "lyra" | "eldrin" | "base",
   hair: "messy" | "spiky" | "long" | "none",
+  hairLen: 31,                          // where long hair ends: 31 = hips, 26 = waist (shows the cape)
   ears: "human" | "elf",
   outfit: "vest" | "shirt" | "robe" | "armor" | "none",
   scarf: true | "big" | false,
