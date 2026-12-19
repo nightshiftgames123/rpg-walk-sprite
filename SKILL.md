@@ -1,6 +1,6 @@
 ---
 name: rpg-walk-sprite
-description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (heroes Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight; villains necromancer, dark knight, vampire, goblin, cultist) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item, plus matching tile sets to build places for them: a tavern interior (floor, walls, animated fireplace, bar, tables, barrels) an outdoor village (grass, paths, cobbles, animated water, houses, trees, well, market stall, fences) and an evil town at night (gothic spires, cathedral, crooked houses, poison and lava pools, graves, skull pikes, cauldron, braziers, rune circle) (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
+description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (heroes Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight; villains necromancer, dark knight, vampire, goblin, cultist) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item, plus matching tile sets to build places for them: a tavern interior (floor, walls, animated fireplace, bar, tables, barrels) an outdoor village (grass, paths, cobbles, animated water, houses, trees, well, market stall, fences) a dungeon (slab floor, torch-lit walls, cells, chains, iron door, pillars, chests, spike traps, stairs, altar) and an evil town at night (gothic spires, cathedral, crooked houses, poison and lava pools, graves, skull pikes, cauldron, braziers, rune circle) (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
 ---
 
 # RPG walk sprites
@@ -249,3 +249,23 @@ red cape, twin blades), `vampire` (crimson coat, cape, pointed ears), `goblin` (
 loot sack) and `cultist` (faceless red hood). They use two options any character can take:
 `hood: true` (a hood in the cloak colors that hides the hair and shadows the face) and
 `horns: true` (color role `horns`). Example: `rpgChar("boss", { preset: "darkknight", colors: { cloak: ["#3a6", "#264", "#132"] } })`.
+
+## Dungeon (rpgdungeon.px.js)
+
+`lib/rpgdungeon.px.js`: a dungeon interior in the tavern's layout (back wall two tiles tall, then
+floor). Shared keys match rpgtiles and rpgdark; its own keys are Cyrillic. Example:
+`examples/dungeon.px.js` (the party fights a necromancer's ritual; it also uses `drk_runes`).
+
+```js
+scene("crypt", { w: 384, h: 288, bg: "#0e0a14" },
+  ...dunRoom(12, 9, ["torch", "wall", "cell", "door", "chains", "crack", ...]),
+  stamp("dun_altar", 166, 72), stamp("dun_spikes", 96, 160))
+```
+
+| Asset | Size | Notes |
+|---|---|---|
+| `dun_floor_0..2` | 32x32 | worn slabs |
+| `dun_wall`, `dun_wall_torch` (animated), `dun_wall_chains`, `dun_wall_cell`, `dun_wall_crack`, `dun_door` | 32x64 | back wall |
+| `dun_stairs`, `dun_spikes` (animated trap) | 32x32 | floor pieces |
+| `dun_pillar` 22x76, `dun_altar` 52x36, `dun_chest`, `dun_chest_open` (glowing gold), `dun_coins` | | furniture and treasure |
+| `dun_skeleton`, `dun_cobweb` (flip for other corners), `dun_puddle`, `dun_blood` | | details |
