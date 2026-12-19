@@ -18,6 +18,10 @@ mix-and-match hair, ears, outfits, scarves, cloaks, weapons and bags. Matching t
 
 ![A dungeon battle](docs/dungeon.png)
 
+![The capital](docs/capital.png)
+
+![The dark city](docs/darkcity.png)
+
 ![All animations](docs/showcase.png)
 
 ## Install

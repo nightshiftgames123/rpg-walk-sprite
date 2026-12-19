@@ -269,3 +269,14 @@ scene("crypt", { w: 384, h: 288, bg: "#0e0a14" },
 | `dun_stairs`, `dun_spikes` (animated trap) | 32x32 | floor pieces |
 | `dun_pillar` 22x76, `dun_altar` 52x36, `dun_chest`, `dun_chest_open` (glowing gold), `dun_coins` | | furniture and treasure |
 | `dun_skeleton`, `dun_cobweb` (flip for other corners), `dun_puddle`, `dun_blood` | | details |
+
+## Cities
+
+City pieces build larger scenes from the same sets:
+- Bright city (`rpgvillage`): `vil_castle` 176x184 (keep, towers, banners, portcullis gate at x 88),
+  `vil_tower` 40x112, `vil_fountain` 52x40 (animated), `vil_bridge` 80x44 (lay it across a
+  vertical river, deck at y 6..18), `vil_house_blue`, `vil_banner` (animated). Helpers `vilBlocks`,
+  `vilCrenels`, `vilConeRoof`. Example: `examples/capital.px.js` (640x384, guards and townsfolk made
+  with plain rpgChar options).
+- Dark city (`rpgdark`): `drk_wall` 32x56 (spiked battlement, tile it), `drk_bridge` 80x44 over lava.
+  Example: `examples/darkcity.px.js` (the villains' citadel, a ritual square, the heroes sneaking in).
