@@ -280,3 +280,12 @@ City pieces build larger scenes from the same sets:
   with plain rpgChar options).
 - Dark city (`rpgdark`): `drk_wall` 32x56 (spiked battlement, tile it), `drk_bridge` 80x44 over lava.
   Example: `examples/darkcity.px.js` (the villains' citadel, a ritual square, the heroes sneaking in).
+
+## Monsters, items and effects (rpgmonsters.px.js)
+
+`lib/rpgmonsters.px.js`. Monsters face left (flip x for right); each one gives `mon_<m>` (4-frame
+move loop) and `mon_<m>_flash` (white silhouette, for hits): `slime` 24x21 (also `mon_slime_blue`,
+`mon_slime_red`), `bat` 30x22, `skeleton` 26x38, `ghost` 26x32, `spider` 30x20. Make your own with
+`monster(name, w, h, draw)`. Items: `item_coin` (spinning), `item_heart`, `item_heart_empty`,
+`item_potion`, `item_key`, `item_gem`, `item_sword`. Effects: `fx_poof` (death puff), `fx_orb`,
+`fx_fireball`, `fx_sparkle`. Own keys are Cyrillic; shared ones match the other libs.

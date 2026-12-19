@@ -22,6 +22,8 @@ mix-and-match hair, ears, outfits, scarves, cloaks, weapons and bags. Matching t
 
 ![The dark city](docs/darkcity.png)
 
+![Monsters, items and effects](docs/monsters_tiles.png)
+
 ![All animations](docs/showcase.png)
 
 ## Install
