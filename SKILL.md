@@ -33,7 +33,7 @@ The reference characters (sheets in `reference/`) are presets; any option overri
 | Preset | Look |
 |---|---|
 | `lorian` | the default: messy brown hair, olive cloak, vest, lute, curved dagger |
-| `benja` | spiky blond hair, big blue scarf, cream shirt, satchel, no weapon |
+| `benja` | shaggy spiky blond hair, thick knotted blue scarf, cream shirt with leather bracers, satchel, cuffed boots, no weapon |
 | `lyra` | long auburn hair, open blue coat with gold edges over a dark laced bodice, violet magic |
 | `eldrin` | elf ears, long pale hair, green-gold armor, long embroidered cape, twin blades |
 
