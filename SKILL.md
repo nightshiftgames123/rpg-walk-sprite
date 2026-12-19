@@ -1,6 +1,6 @@
 ---
 name: rpg-walk-sprite
-description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl, from a short description of hair, clothes, cloak, weapon and back item. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
+description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight, a bare base body) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
 ---
 
 # RPG walk sprites
@@ -26,13 +26,40 @@ that skill's SKILL.md if you need to change the drawing itself.
    128x176, RPG Maker layout) or the per-animation strips in `out/anims/`. For a bigger preview to show people, upscale with
    nearest neighbor: `ffmpeg -i out/hero_sheet.png -vf scale=iw*4:ih*4:flags=neighbor big.png`.
 
+## Presets
+
+The reference characters (sheets in `reference/`) are presets; any option overrides them:
+
+| Preset | Look |
+|---|---|
+| `lorian` | the default: messy brown hair, olive cloak, vest, lute, curved dagger |
+| `benja` | spiky blond hair, big blue scarf, cream shirt, satchel, no weapon |
+| `lyra` | long auburn hair, blue robe with gold trim, violet magic |
+| `eldrin` | elf ears, long pale hair, green-gold armor, long embroidered cape, twin blades |
+| `base` | bald bare mannequin: a blank body to design new characters on |
+
+```js
+rpgChar("eldrin", { preset: "eldrin" })
+rpgChar("dark_eldrin", { preset: "eldrin", colors: { armor: ["#4a4a5a", "#2e2e3a", "#1a1a22"] } })
+```
+
+To add a preset, add an entry to `RPG_PRESETS` in `LIB` (options + colors), and its reference
+sheet to `reference/`. Every default color in the `pal` call must stay unique: `swap` matches
+by color, so two keys sharing a default would recolor together.
+
 ## Options
 
 ```js
 rpgChar(name, {
-  back: "lute" | "sword" | "none",      // item on the back (default "lute")
-  weapon: "dagger" | "none",            // curved dagger, reverse grip (default "dagger")
-  cloak: true | false,                  // ragged hooded cloak and mantle (default true)
+  preset: "lorian" | "benja" | "lyra" | "eldrin" | "base",
+  hair: "messy" | "spiky" | "long" | "none",
+  ears: "human" | "elf",
+  outfit: "vest" | "shirt" | "robe" | "armor" | "none",
+  scarf: true | "big" | false,
+  cloakTrim: false,                     // gold embroidery on the cloak (hem band, back emblem)
+  back: "lute" | "sword" | "bag" | "none",   // item on the back; bag = satchel at the hip
+  weapon: "dagger" | "twin" | "none",  // curved dagger, or two long curved blades
+  cloak: true | "long" | false,         // ragged hooded cloak; "long" reaches the ankles
   anims: ["walk", "idle", "attack", "cast", "hurt", "death"],
   fps: { walk: 8, idle: 4, attack: 10, cast: 8, hurt: 10, death: 8 },
   outline: "#1d120c",
@@ -41,6 +68,7 @@ rpgChar(name, {
     cloak: [light, mid, dark], tunic: [light, dark], leather: [light, dark],
     pants: [light, dark], boots: [light, dark], trim: [gold, goldDark],
     blade: [light, dark], wood: [light, mid, dark], magic: [sparkle],
+    scarf: [light, dark], armor: [light, mid, dark],
   },
 })
 ```
@@ -60,9 +88,10 @@ Sheets: `<name>_sheet` (walk only, rows down/up/left/right) and `<name>_full` (o
 anim and direction, in the order walk, idle, attack, cast, hurt x down, up, left, right).
 Options: `anims: ["walk", "idle"]` builds only those; `fps: { attack: 12 }` changes speeds.
 Several heroes can share one file; colors are applied per character with `swap`, so they never
-clash. See `examples/lorian.px.js` (the default look) and `examples/variants.px.js`.
+clash. See `examples/cast.px.js` (all presets plus a showcase scene), `examples/lorian.px.js` and
+`examples/variants.px.js`.
 
-## The style (learned from reference/lorian_reference.jpg)
+## The style (learned from the sheets in reference/)
 
 Keep new parts consistent with these rules:
 
@@ -112,8 +141,10 @@ pen `P` from `rpgPen(c, dy)`, where `dy` is the walk bob, and has `r p l e poly 
 
 - **New back item or weapon**: add a branch in `rpgBackItem` (or next to the dagger code) for
   each of the three views, and document the new value above.
-- **New hairstyle**: add an option and branch in `rpgHairBack` and the bangs/side-lock code of
-  each view.
+- **New hairstyle**: add a branch in `rpgHairBack` (crown), the bangs/side-lock code of each view,
+  and `rpgLongHair` if it falls down the back.
+- **New outfit**: add its arm colors to `RPG_ARMS`, a branch in `rpgTorso` (front and back) and in
+  the side view's torso block of `rpgDrawSide`.
 - **New color role**: add keys to the `pal` call and to `RPG_ROLES`.
 - Change one thing, rebuild, check the sheet preview, and `PXL ascii file.px.js <name>_down` for
   exact pixels.

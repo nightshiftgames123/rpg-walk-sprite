@@ -2,7 +2,10 @@
 
 A Claude Code skill that draws chibi RPG characters from code with
 [pxl](https://github.com/uilianks/pxl). One call makes a hero with walk, idle, attack, cast and
-hurt animations in four directions, plus a death fall.
+hurt animations in four directions, plus a death fall. Five ready-made characters (presets) or
+mix-and-match hair, ears, outfits, scarves, cloaks, weapons and bags.
+
+![The presets](docs/party.png)
 
 ![All animations](docs/showcase.png)
 
@@ -23,7 +26,9 @@ Then ask Claude Code for an RPG character. See [SKILL.md](SKILL.md) for the opti
 ```js
 // hero.px.js
 include("/absolute/path/to/rpg-walk-sprite/lib/rpgchar.px.js")
-rpgChar("hero", { back: "sword", weapon: "dagger", colors: { hair: ["#b8452c", "#6e2418", "#e07a4a"] } })
+rpgChar("eldrin", { preset: "eldrin" })
+rpgChar("hero", { hair: "spiky", outfit: "armor", back: "sword", weapon: "dagger",
+  colors: { hair: ["#b8452c", "#6e2418", "#e07a4a"] } })
 ```
 
 ```bash
