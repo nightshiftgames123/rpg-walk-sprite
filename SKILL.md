@@ -1,6 +1,6 @@
 ---
 name: rpg-walk-sprite
-description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
+description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item, plus matching tavern interior tiles and props (floor, walls, windows, door, animated fireplace, bar, tables, barrels) to build rooms for them (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
 ---
 
 # RPG walk sprites
@@ -148,3 +148,33 @@ pen `P` from `rpgPen(c, dy)`, where `dy` is the walk bob, and has `r p l e poly 
 - **New color role**: add keys to the `pal` call and to `RPG_ROLES`.
 - Change one thing, rebuild, check the sheet preview, and `PXL ascii file.px.js <name>_down` for
   exact pixels.
+
+## Tiles: rooms for the characters
+
+`lib/rpgtiles.px.js` draws interior tiles and props in the same style (32 px grid, 3/4 view,
+light from the top left, same outline and palette). Its color keys never clash with `rpgchar`,
+so include both in one file. Example: `examples/tavern.px.js` (the party in a tavern).
+
+```js
+include("/home/you/.claude/skills/rpg-walk-sprite/lib/rpgchar.px.js")
+include("/home/you/.claude/skills/rpg-walk-sprite/lib/rpgtiles.px.js")
+rpgChar("lorian", { preset: "lorian", anims: ["idle"] })
+scene("inn", { w: 320, h: 256, bg: "#14100d" },
+  ...tavRoom(10, 8, ["shelf", "wall", "window", "wall", "wall", "door"]),   // walls, floor, edges
+  stamp("tav_fireplace", 128, 0), stamp("tav_table", 200, 150), stamp("lorian_idle_down", 140, 90))
+```
+
+| Asset | Size | Notes |
+|---|---|---|
+| `tav_floor_0..2` | 32x32 | plank floor, three variants (tavRoom mixes them) |
+| `tav_wall`, `tav_wall_window`, `tav_wall_shelf`, `tav_door` | 32x64 | back wall: timber frame, plaster, wainscot |
+| `tav_fireplace` | 64x72 | animated fire with glow; stand it on the wall, the hearth reaches the floor |
+| `tav_table` 48x30, `tav_stool` 14x14, `tav_bar` 32x40 (tile it), `tav_barrel` 18x24, `tav_crate` 20x20 | | furniture |
+| `tav_rug` 72x40, `tav_mug`, `tav_plate`, `tav_candle` (animated) | | details |
+
+Rules for scenes: stamp things in order of where they touch the floor (farther first), so people
+stand in front of tables behind them; put a `shade: true` layer with flat ellipses under furniture
+and feet for contact shadows. A character's feet are 42 px below the stamp's y.
+
+To add a new set (forest, dungeon, market), follow the same pattern: a new key range in `pal`
+that doesn't clash, tiles at 32 px, props with `outline: "0"`, and a `<set>Room`-style builder.
