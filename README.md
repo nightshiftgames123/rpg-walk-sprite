@@ -4,13 +4,15 @@ A Claude Code skill that draws chibi RPG characters from code with
 [pxl](https://github.com/uilianks/pxl). One call makes a hero with walk, idle, attack, cast and
 hurt animations in four directions, plus a death fall. Five ready-made characters (presets) or
 mix-and-match hair, ears, outfits, scarves, cloaks, weapons and bags. Matching tile libraries build places for them: a tavern
-(`lib/rpgtiles.px.js`) and an outdoor village (`lib/rpgvillage.px.js`).
+(`lib/rpgtiles.px.js`) an outdoor village (`lib/rpgvillage.px.js`) and an evil town at night (`lib/rpgdark.px.js`).
 
 ![The presets](docs/party.png)
 
 ![A tavern built from the tile library](docs/tavern.png)
 
 ![A village built from the outdoor tiles](docs/village.png)
+
+![An evil town at night](docs/darktown.png)
 
 ![All animations](docs/showcase.png)
 

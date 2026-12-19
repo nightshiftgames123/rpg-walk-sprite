@@ -1,6 +1,6 @@
 ---
 name: rpg-walk-sprite
-description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item, plus matching tile sets to build places for them: a tavern interior (floor, walls, animated fireplace, bar, tables, barrels) and an outdoor village (grass, paths, cobbles, animated water, houses, trees, well, market stall, fences) (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
+description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item, plus matching tile sets to build places for them: a tavern interior (floor, walls, animated fireplace, bar, tables, barrels) an outdoor village (grass, paths, cobbles, animated water, houses, trees, well, market stall, fences) and an evil town at night (gothic spires, cathedral, crooked houses, poison and lava pools, graves, skull pikes, cauldron, braziers, rune circle) (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
 ---
 
 # RPG walk sprites
@@ -210,3 +210,34 @@ scene("square", { w: 256, h: 128, bg: "#4f8a3f" },
 `vilHouse(c, W, { roof: [4 keys dark->light], wall: "plaster" | "stone", door: x, chimney })` draws a
 house of any width for new variants. Use `vilGroundStamp`, not `vilGround` directly, in animated
 scenes: function items repaint on every frame.
+
+## Evil town (rpgdark.px.js)
+
+`lib/rpgdark.px.js`: a sinister town at night, same grid, view and light (moonlight from the top
+left). Its own keys are Greek letters (`α`..`ω`, `Ω`, `Θ`), so it never clashes with the other libs.
+Example: `examples/darktown.px.js`.
+
+Ground map chars: `.` ashen dead ground (cracks, dead tufts, bone shards), `c` black flagstones,
+`x` poison pool, `l` lava. Pools get glowing rims and banks automatically.
+
+```js
+include(".../lib/rpgdark.px.js")
+scene("dark", { w: 384, h: 320, bg: "#17120f" },
+  ...drkPoolStamps(MAP),                      // animated drk_ooze / drk_lava under x and l cells
+  drkGroundStamp("dark_ground", MAP),
+  drkShadows([[192, 178, 74, 5]]),
+  stamp("drk_cathedral", 120, 0), stamp("drk_runes", 156, 206))
+```
+
+| Asset | Size | Notes |
+|---|---|---|
+| `drk_ground_0..1`, `drk_flagstone`, `drk_ooze`, `drk_lava` (animated) | 32x32 | single tiles |
+| `drk_spire` 48x160, `drk_cathedral` 144x176 | | gothic towers with crocketed spires, glowing lancet and rose windows |
+| `drk_house` / `_purple` / `_red` | 64 or 56 x104 | crooked houses, jutting upper floor, windows glow green / purple / red |
+| `drk_deadtree`, `drk_bush` (thorns) | | nature |
+| `drk_grave`, `drk_grave_cross`, `drk_fence` (spiked iron, tile it), `drk_skullpike`, `drk_bones`, `drk_crow` | | graveyard |
+| `drk_brazier` (purple fire), `drk_cauldron` (bubbling), `drk_banner` (waving), `drk_runes` 72x36, `drk_lantern` (witch-light) | | animated, glowing |
+| `drk_crystal`, `drk_gargoyle` | | glowing shard, statue with red eyes |
+
+Helpers for new pieces: `drkSpireRoof(c, cx, top, bot, half)`, `drkLancet(c, x, y, w, h, keys)`,
+`drkStones(c, x, y, w, h)`, `drkPinnacle`, `drkHouse(c, W, { glow, lean })`.
