@@ -1,6 +1,6 @@
 ---
 name: rpg-walk-sprite
-description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item, plus matching tavern interior tiles and props (floor, walls, windows, door, animated fireplace, bar, tables, barrels) to build rooms for them (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
+description: Make 4-direction RPG character sprite sheets with walk, idle, attack, cast, hurt and death animations, from presets (Lorian the bard, Benja the adventurer, Lyra the sorceress, Eldrin the elf knight) or mix-and-match hair, ears, outfit, scarf, cloak, weapon and back item, plus matching tile sets to build places for them: a tavern interior (floor, walls, animated fireplace, bar, tables, barrels) and an outdoor village (grass, paths, cobbles, animated water, houses, trees, well, market stall, fences) (chibi JRPG / RPG Maker style, 32x44 frames, rows down/up/left/right) with pxl. Use when asked for an RPG hero, NPC, party member or walk-cycle sprite sheet, or for a character "like Lorian" or in the style of the reference sheet.
 ---
 
 # RPG walk sprites
@@ -178,3 +178,35 @@ and feet for contact shadows. A character's feet are 42 px below the stamp's y.
 
 To add a new set (forest, dungeon, market), follow the same pattern: a new key range in `pal`
 that doesn't clash, tiles at 32 px, props with `outline: "0"`, and a `<set>Room`-style builder.
+
+## Outdoor village (rpgvillage.px.js)
+
+`lib/rpgvillage.px.js`: daytime village tiles and props, same grid, view and light. Shared keys have
+the same colors as in `rpgtiles`; its own keys are symbols, so all three libs can go in one file.
+Example: `examples/village.px.js`.
+
+The ground is painted from a map, one char per 32 px cell: `.` grass, `p` dirt path, `c` cobblestone,
+`w` water. Borders come out ragged and shaded (grass lip over paths, bank and foam on water), so no
+edge or corner tiles are needed.
+
+```js
+include(".../lib/rpgvillage.px.js")
+const MAP = ["........", "pppppppp", "..cccc.w", "..cccc.w"]
+scene("square", { w: 256, h: 128, bg: "#4f8a3f" },
+  ...vilWaterStamps(MAP),                    // animated water under every w cell (and its neighbours)
+  vilGroundStamp("square_ground", MAP),      // the ground, painted once as its own sprite
+  vilShadows([[100, 98, 20, 4]]),            // contact shadows: [cx, cy, rx, ry?]
+  stamp("vil_well", 80, 50), stamp("lyra_idle_left", 120, 50))
+```
+
+| Asset | Size | Notes |
+|---|---|---|
+| `vil_grass_0..2`, `vil_path`, `vil_cobble`, `vil_water` (animated) | 32x32 | single tiles for tilemaps |
+| `vil_house` 96x96, `vil_house_small` 64x96, `vil_house_stone` 96x96 | | roof seen from above, front wall; door at the bottom edge |
+| `vil_smoke` 16x28 | | animated chimney smoke |
+| `vil_tree` 56x72, `vil_pine` 36x64, `vil_bush`, `vil_flowers`, `vil_rock`, `vil_stump` | | nature |
+| `vil_fence` 32x22 (tile it), `vil_fence_end`, `vil_well` 40x52, `vil_stall` 64x56, `vil_lamp`, `vil_sign`, `vil_hay`, `vil_woodpile` | | village props |
+
+`vilHouse(c, W, { roof: [4 keys dark->light], wall: "plaster" | "stone", door: x, chimney })` draws a
+house of any width for new variants. Use `vilGroundStamp`, not `vilGround` directly, in animated
+scenes: function items repaint on every frame.
