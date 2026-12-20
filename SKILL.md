@@ -309,6 +309,14 @@ Include after rpgvillage, rpgmonsters and rpgui. Own keys are Hiragana.
 - Spells: fx_fire_pillar, fx_poison_cloud, fx_teleport, fx_holy (a beam from above), fx_vortex (dark void), fx_meteor (falls from top right), fx_earth_spike, fx_arrow and fx_bubble (both fly left; flip x for right), fx_stun (stars over a head), fx_charm (hearts).
 - Scene: examples/storm.px.js (docs/storm.png, docs/fx_tiles.png).
 
+## Game-ready terrain tilesets (lib/rpgautotile.px.js, tilesets/)
+
+For people making a game, not just pictures: `tilesets/` holds nine 32 px autotile sets (grass/path, grass/cobble,
+grass/sand, grass/water, sand/water, snow/ice, ash/flagstone, ash/lava, ash/poison; water, lava and poison animate) with
+Tiled `.tsx`, Godot 4 `.tres` and plain `.json` files, so a map editor paints the borders. Make a new pair with
+`rpgAutotile(name, terrainA, terrainB, { frames, fps, seed })` in `tilesets/tilesets.px.js` and run `node tilesets/export.js`.
+`rpgAutotileMap(set, cols, rows, seed)` gives stamps for a sample map. Details and the tile order: tilesets/README.md.
+
 ## Wings and halos
 
 `wings: "angel"` (white feathers) or `wings: "bat"` (membrane on finger bones) adds wings that beat as the character walks; color them with the `wings` role (base, ribs or feather lines, tips). `halo: true` adds a gold halo over the hair. Winged characters get 46 px wide frames (8 px each side for the wings, body still centered), so stamp them 8 px further left than a 30 px character to line them up.

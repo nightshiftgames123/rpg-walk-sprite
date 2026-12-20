@@ -26,6 +26,12 @@ mix-and-match hair, ears, outfits, scarves, cloaks, weapons and bags. Matching t
 
 ![All animations](docs/showcase.png)
 
+## Game-ready tilesets
+
+`tilesets/` has nine terrain autotile sets with Tiled, Godot 4 and JSON files, ready to paint maps with. See [tilesets/README.md](tilesets/README.md).
+
+![Autotile sample maps](docs/autotiles.png)
+
 ## Play the demo game
 
 `game/` holds Spires of Night, a small action RPG built only from this library. Serve the folder (`python3 -m http.server` in `game/`) and open `index.html`. Rebuild its art with `node game/build/build.js`.
