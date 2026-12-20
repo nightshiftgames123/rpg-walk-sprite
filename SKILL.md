@@ -302,6 +302,13 @@ move loop) and `mon_<m>_flash` (white silhouette, for hits): `slime` 24x21 (also
 `rpgText(x, y, "FIGHT", "#fff3b0", { shadow: "#1d120c", align: "center", scale: 1 })` returns a scene item; `rpgTextWidth(str, scale)` measures it.
 Use `×` for counts ("×3"). The `font_sheet` sprite shows every glyph (docs/font_sheet.png); the hud scene uses it for button labels and party names.
 
+## Weather and more spells (rpgfx.px.js)
+
+Include after rpgvillage, rpgmonsters and rpgui. Own keys are Hiragana.
+- Weather: 64x64 seamless loops `fx_rain`, `fx_snowfall`, `fx_fog`, `fx_leaves` and `fx_fireflies`. Put `...rpgWeather("fx_rain", sceneW, sceneH)` last in a scene to cover it.
+- Spells: fx_fire_pillar, fx_poison_cloud, fx_teleport, fx_holy (a beam from above), fx_vortex (dark void), fx_meteor (falls from top right), fx_earth_spike, fx_arrow and fx_bubble (both fly left; flip x for right), fx_stun (stars over a head), fx_charm (hearts).
+- Scene: examples/storm.px.js (docs/storm.png, docs/fx_tiles.png).
+
 ## Icons, interface and effects (rpgui.px.js)
 
 Include `rpgmonsters.px.js` first, then `rpgui.px.js`.
