@@ -309,6 +309,11 @@ Include after rpgvillage, rpgmonsters and rpgui. Own keys are Hiragana.
 - Spells: fx_fire_pillar, fx_poison_cloud, fx_teleport, fx_holy (a beam from above), fx_vortex (dark void), fx_meteor (falls from top right), fx_earth_spike, fx_arrow and fx_bubble (both fly left; flip x for right), fx_stun (stars over a head), fx_charm (hearts).
 - Scene: examples/storm.px.js (docs/storm.png, docs/fx_tiles.png).
 
+## Wings and halos
+
+`wings: "angel"` (white feathers) or `wings: "bat"` (membrane on finger bones) adds wings that beat as the character walks; color them with the `wings` role (base, ribs or feather lines, tips). `halo: true` adds a gold halo over the hair. Winged characters get 46 px wide frames (8 px each side for the wings, body still centered), so stamp them 8 px further left than a 30 px character to line them up.
+Example (examples/celestials.px.js, docs/celestials.png): an angel (long blonde hair, white robe, halo, angel wings, twin blades) and a succubus (horns, bat wings, dark coat, dagger), each shown first with only the older options and then with wings.
+
 ## Icons, interface and effects (rpgui.px.js)
 
 Include `rpgmonsters.px.js` first, then `rpgui.px.js`.
