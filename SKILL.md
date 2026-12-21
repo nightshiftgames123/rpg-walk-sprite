@@ -331,7 +331,7 @@ Example (examples/celestials.px.js, docs/celestials.png): an angel (long blonde 
 - `ears: "cat"` and `tail: "cat" | "demon"` (the demon tail uses the `wings` colors and has an arrow tip); tails sway with the walk.
 - `weapon` adds `"staff"` (glowing orb), `"spear"`, `"axe"` and `"bow"`; `shield: true` puts a kite shield on the off hand. In side view a staff, spear or axe is carried on the shoulder; they swing like the blades in the attack.
 - `colors.skin` takes a name: pale, fair, tan, brown, dark, green, blue, grey. `colors.hair` takes a name: black, brown, blonde, red, ginger, white, silver, blue, pink, green, purple. Hex lists still work.
-- New presets: `dwarf` (bald, long beard, axe and shield), `ranger` (ponytail, bow), `sage` (bun and beard, staff), `catfolk` (cat ears and tail, spear), `imp` (green, horns, demon tail), `guard` (beard, spear, shield, cape). Presets take overrides, e.g. `rpgChar("dwarf2", { preset: "dwarf", beard: "short", colors: { hair: "red" } })`.
+- New presets: `dwarf` (dwarf body, bald, long beard, axe and shield), `ranger` (ponytail, bow), `sage` (bun and beard, staff), `catfolk` (cat ears and tail, spear), `imp` (green, horns, demon tail), `guard` (beard, spear, shield, cape). Presets take overrides, e.g. `rpgChar("dwarf2", { preset: "dwarf", beard: "short", colors: { hair: "red" } })`.
 
 Example: examples/variety.px.js, docs/variety.png.
 
