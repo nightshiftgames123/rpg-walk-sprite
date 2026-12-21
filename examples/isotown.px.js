@@ -24,7 +24,7 @@ isoMap("iso_town_map", {
   key: { g: "grass", c: "cobble", p: "plaza", d: "path", w: "water", s: "sand", f: "field" },
   buildings: [
     ["iso_house_red", 6, 8], ["iso_cottage_blue", 50, 6], ["iso_cottage_thatch", 4, 50], ["iso_inn", 44, 50],
-    ["iso_watchtower", 124, 8], ["iso_windmill", 150, 58], ["iso_tower_round", 126, 46],
+    ["iso_watchtower", 124, 8], ["iso_windmill_turning", 150, 58], ["iso_tower_round", 126, 46],
     ["iso_cabin", 6, 122], ["iso_farmhouse", 52, 124], ["iso_house_green", 52, 166],
     ["iso_market", 126, 124], ["iso_church", 158, 128], ["iso_guildhall", 126, 162], ["iso_shop_teal", 164, 164],
   ],

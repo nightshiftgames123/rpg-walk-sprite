@@ -356,6 +356,8 @@ A second camera: isometric 2:1 buildings for town maps and strategy or city-buil
 - guildhall, inn, tower_round, cottage_ivy, clockhall, farmhouse
 - shop_teal, cabin, shop_purple, observatory, market, castle
 
+`iso_windmill_turning` is the windmill as an animation: the sails turn a quarter turn over 8 frames at 10 fps and loop seamlessly. Any building can be animated the same way: give `isoBuilding` `frames` and `fps`, and its function gets the frame number as a second argument.
+
 Colors are hex ramps (`ISO_R.blue`, `ISO_R.stone`...), so the file needs no palette keys and mixes with every other lib.
 
 Make a new one with `isoBuilding(name, { X, Y, w, h }, (B) => { ... })` (footprint X x Y, canvas w x h). World axes: x to the lower right, y to the lower left, z up, 1 unit = 1 px. The +y wall is the lit left wall, the +x wall the shaded right wall. Parts are painted back to front in call order:

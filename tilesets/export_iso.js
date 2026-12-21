@@ -98,6 +98,14 @@ for (const sheet of ["iso_town", "iso_props"]) {
   const meta = JSON.parse(fs.readFileSync(path.join(tmp, `${sheet}.json`), "utf8"))
   for (const [n, v] of Object.entries(meta.frames)) things[n] = { sheet: `${sheet}.png`, frame: v.frame, ...anchors[n] }
 }
+// animated buildings (the turning windmill): their own strip, every frame listed with its duration
+for (const n of Object.keys(anchors).filter((n) => !things[n])) {
+  const metaPath = path.join(tmp, "anims", `${n}.json`)
+  if (!fs.existsSync(metaPath)) continue
+  fs.copyFileSync(path.join(tmp, "anims", `${n}.png`), path.join(out, `${n}.png`))
+  const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"))
+  things[n] = { sheet: `${n}.png`, frames: Object.values(meta.frames).map((v) => ({ ...v.frame, duration: v.duration })), ...anchors[n] }
+}
 fs.writeFileSync(path.join(out, "buildings.json"), JSON.stringify({
   note: "anchor = pixel in the frame where the footprint's back corner (world 0,0,0) touches the ground. World units: 16 per map cell, x down-right, y down-left. To stand a building at world (wx, wy): draw the frame at screen (mapX + wx - wy - anchor.x, mapY + (wx + wy) / 2 - anchor.y), where (mapX, mapY) is the map's top corner. Sort by wx + wy + footprint.x + footprint.y, back to front.",
   things }, null, 1))
