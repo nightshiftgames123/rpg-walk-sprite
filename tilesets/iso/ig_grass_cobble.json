@@ -1,0 +1,320 @@
+{
+ "name": "ig_grass_cobble",
+ "terrains": [
+  "grass",
+  "cobble"
+ ],
+ "cell": [
+  32,
+  16
+ ],
+ "tile": [
+  32,
+  22
+ ],
+ "imageOffsetY": 6,
+ "note": "corner value 1 = terrain b; draw a tile's image with its top-left at (cell top corner x - 16, cell top corner y)",
+ "fps": 0,
+ "tiles": [
+  {
+   "index": 0,
+   "corners": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "corners": {
+    "top": 1,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 32,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "corners": {
+    "top": 0,
+    "right": 1,
+    "bottom": 0,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 64,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "corners": {
+    "top": 1,
+    "right": 1,
+    "bottom": 0,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 96,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "corners": {
+    "top": 0,
+    "right": 0,
+    "bottom": 1,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 0,
+     "y": 22
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "corners": {
+    "top": 1,
+    "right": 0,
+    "bottom": 1,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 32,
+     "y": 22
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "corners": {
+    "top": 0,
+    "right": 1,
+    "bottom": 1,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 64,
+     "y": 22
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "corners": {
+    "top": 1,
+    "right": 1,
+    "bottom": 1,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 96,
+     "y": 22
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "corners": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 0,
+     "y": 44
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "corners": {
+    "top": 1,
+    "right": 0,
+    "bottom": 0,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 32,
+     "y": 44
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "corners": {
+    "top": 0,
+    "right": 1,
+    "bottom": 0,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 64,
+     "y": 44
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "corners": {
+    "top": 1,
+    "right": 1,
+    "bottom": 0,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 96,
+     "y": 44
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "corners": {
+    "top": 0,
+    "right": 0,
+    "bottom": 1,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 0,
+     "y": 66
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "corners": {
+    "top": 1,
+    "right": 0,
+    "bottom": 1,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 32,
+     "y": 66
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "corners": {
+    "top": 0,
+    "right": 1,
+    "bottom": 1,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 64,
+     "y": 66
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "corners": {
+    "top": 1,
+    "right": 1,
+    "bottom": 1,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 96,
+     "y": 66
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "corners": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 0,
+     "y": 88
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "corners": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "frames": [
+    {
+     "x": 32,
+     "y": 88
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "corners": {
+    "top": 1,
+    "right": 1,
+    "bottom": 1,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 64,
+     "y": 88
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "corners": {
+    "top": 1,
+    "right": 1,
+    "bottom": 1,
+    "left": 1
+   },
+   "frames": [
+    {
+     "x": 96,
+     "y": 88
+    }
+   ]
+  }
+ ]
+}

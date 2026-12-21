@@ -72,3 +72,17 @@ Add a line to `tilesets.px.js`, for example `rpgAutotile("snow_path", "path", "s
 `node tilesets/export.js`. Terrains: grass, path, cobble, sand, water, snow, ice, ash, flagstone, lava, poison
 (defined in `lib/rpgautotile.px.js`). Wall and cliff styles: cliff_grass, cliff_sand, cliff_snow, cliff_cave, wall_dungeon,
 wall_tavern, wall_castle (`AT_WALLS` in the same file; a style is a top, a face, a low ground and two decorations).
+
+## Isometric ground and buildings (iso/)
+
+`iso/` holds the isometric sets for the 2:1 buildings: 8 ground pairs (grass with path, cobble, water, sand, field or plaza; sand with water; cobble with plaza). Water sets are animated (4 frames, 5 fps). Each set has the same files as above: `.png`, `.tsx` (Tiled), `.tres` (Godot 4) and `.json`.
+
+- Cells are 32x16 diamonds. Tile images are 32x22: the diamond plus a 6 px soil block under it that shows at the map's front edges.
+- Tiles 0-15 are the corner mask: 1 top, 2 right, 4 bottom, 8 left corner of the second terrain. 16-17 are plain first terrain with details, 18-19 plain second terrain with details.
+- Tiled: make an **isometric** map with 32x16 tiles and paint with the Terrain Brush. Each tileset carries a 6 px tile offset so the soil block hangs below the cell.
+- Godot 4: each TileSet is isometric with the Diamond Down layout (map x runs down-right, y down-left) and a texture origin of (0, -3). Paint with the Terrains tab or `set_cells_terrain_connect`.
+- `iso_town.png`, `iso_props.png` and `buildings.json`: the 24 buildings and 7 props. Each entry has its frame in the sheet, its footprint, and the anchor pixel where the footprint's back corner touches the ground. With 16 world units per cell, a building at world (wx, wy) is drawn at (mapX + wx - wy - anchor.x, mapY + (wx + wy) / 2 - anchor.y), sorted back to front.
+
+Tested in Godot 4.3 (headless): 5 sets loaded with shape, layout, texture origin, terrains and animations as written. Painting a 14x14 map with Godot's own terrain painter gave 0 empty cells and 0 mismatched corners for each. A map Godot painted, drawn with Godot's tile placement, is in docs/iso_godot.png. The Tiled files parse with pytiled-parser as isometric corner Wang sets; the Tiled editor itself was not run.
+
+Rebuild with `node tilesets/export_iso.js`. It reads the sets from `lib/rpgisoground.px.js` (every `isoGroundSet(...)` line) and the buildings from `lib/rpgisotown.px.js`.

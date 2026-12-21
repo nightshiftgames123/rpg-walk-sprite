@@ -377,6 +377,8 @@ Ground tiles (rpgisoground.px.js, include it after rpgiso or rpgisotown):
 - A tile whose corners mix three or four terrains (a path meeting the road at a grass verge) is made for the map on the fly.
 - Example: examples/isotown.px.js (docs/iso_town_map.png: 14 buildings, roads, a plaza with a well, a lake shore and a crop field); tile sets: docs/iso_ground.png.
 
+For game engines: `node tilesets/export_iso.js` writes tilesets/iso/ with a Tiled .tsx and a Godot 4 .tres per ground set, isometric with corner terrains and water animations, plus the building and prop sheets with buildings.json (anchors for standing them on cells). See tilesets/README.md.
+
 Every building is a few lines in rpgisotown.px.js, so a new roof color, an extra floor or more windows is a small edit. Preview: docs/iso_town.png.
 
 ## Icons, interface and effects (rpgui.px.js)

@@ -1,0 +1,532 @@
+{
+ "note": "anchor = pixel in the frame where the footprint's back corner (world 0,0,0) touches the ground. World units: 16 per map cell, x down-right, y down-left. To stand a building at world (wx, wy): draw the frame at screen (mapX + wx - wy - anchor.x, mapY + (wx + wy) / 2 - anchor.y), where (mapX, mapY) is the map's top corner. Sort by wx + wy + footprint.x + footprint.y, back to front.",
+ "things": {
+  "iso_cottage_blue": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 66,
+    "h": 72
+   },
+   "footprint": [
+    22,
+    20
+   ],
+   "anchor": [
+    32,
+    45
+   ]
+  },
+  "iso_house_red": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 68,
+    "y": 0,
+    "w": 74,
+    "h": 86
+   },
+   "footprint": [
+    30,
+    20
+   ],
+   "anchor": [
+    32,
+    55
+   ]
+  },
+  "iso_house_teal": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 70,
+    "h": 90
+   },
+   "footprint": [
+    24,
+    22
+   ],
+   "anchor": [
+    34,
+    61
+   ]
+  },
+  "iso_shop_corner": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 216,
+    "y": 0,
+    "w": 76,
+    "h": 86
+   },
+   "footprint": [
+    28,
+    22
+   ],
+   "anchor": [
+    35,
+    55
+   ]
+  },
+  "iso_watchtower": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 294,
+    "y": 0,
+    "w": 50,
+    "h": 88
+   },
+   "footprint": [
+    14,
+    14
+   ],
+   "anchor": [
+    25,
+    68
+   ]
+  },
+  "iso_cottage_thatch": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 346,
+    "y": 0,
+    "w": 74,
+    "h": 74
+   },
+   "footprint": [
+    28,
+    20
+   ],
+   "anchor": [
+    33,
+    44
+   ]
+  },
+  "iso_townhouse_purple": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 0,
+    "y": 92,
+    "w": 78,
+    "h": 90
+   },
+   "footprint": [
+    28,
+    26
+   ],
+   "anchor": [
+    38,
+    57
+   ]
+  },
+  "iso_chapel_dome": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 80,
+    "y": 92,
+    "w": 74,
+    "h": 88
+   },
+   "footprint": [
+    26,
+    26
+   ],
+   "anchor": [
+    37,
+    56
+   ]
+  },
+  "iso_hall_blue": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 156,
+    "y": 92,
+    "w": 82,
+    "h": 78
+   },
+   "footprint": [
+    36,
+    20
+   ],
+   "anchor": [
+    33,
+    44
+   ]
+  },
+  "iso_windmill": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 240,
+    "y": 92,
+    "w": 74,
+    "h": 94
+   },
+   "footprint": [
+    22,
+    22
+   ],
+   "anchor": [
+    37,
+    66
+   ]
+  },
+  "iso_house_green": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 316,
+    "y": 92,
+    "w": 74,
+    "h": 82
+   },
+   "footprint": [
+    26,
+    22
+   ],
+   "anchor": [
+    35,
+    52
+   ]
+  },
+  "iso_church": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 392,
+    "y": 92,
+    "w": 82,
+    "h": 102
+   },
+   "footprint": [
+    32,
+    20
+   ],
+   "anchor": [
+    35,
+    70
+   ]
+  },
+  "iso_guildhall": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 0,
+    "y": 196,
+    "w": 86,
+    "h": 94
+   },
+   "footprint": [
+    34,
+    26
+   ],
+   "anchor": [
+    39,
+    58
+   ]
+  },
+  "iso_inn": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 88,
+    "y": 196,
+    "w": 86,
+    "h": 94
+   },
+   "footprint": [
+    32,
+    26
+   ],
+   "anchor": [
+    40,
+    59
+   ]
+  },
+  "iso_tower_round": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 176,
+    "y": 196,
+    "w": 54,
+    "h": 98
+   },
+   "footprint": [
+    18,
+    18
+   ],
+   "anchor": [
+    27,
+    74
+   ]
+  },
+  "iso_cottage_ivy": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 232,
+    "y": 196,
+    "w": 74,
+    "h": 80
+   },
+   "footprint": [
+    26,
+    22
+   ],
+   "anchor": [
+    35,
+    50
+   ]
+  },
+  "iso_clockhall": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 308,
+    "y": 196,
+    "w": 86,
+    "h": 92
+   },
+   "footprint": [
+    34,
+    24
+   ],
+   "anchor": [
+    38,
+    57
+   ]
+  },
+  "iso_farmhouse": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 396,
+    "y": 196,
+    "w": 78,
+    "h": 78
+   },
+   "footprint": [
+    30,
+    22
+   ],
+   "anchor": [
+    35,
+    46
+   ]
+  },
+  "iso_shop_teal": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 0,
+    "y": 296,
+    "w": 78,
+    "h": 92
+   },
+   "footprint": [
+    28,
+    24
+   ],
+   "anchor": [
+    37,
+    60
+   ]
+  },
+  "iso_cabin": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 80,
+    "y": 296,
+    "w": 74,
+    "h": 82
+   },
+   "footprint": [
+    24,
+    20
+   ],
+   "anchor": [
+    35,
+    54
+   ]
+  },
+  "iso_shop_purple": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 156,
+    "y": 296,
+    "w": 78,
+    "h": 86
+   },
+   "footprint": [
+    28,
+    22
+   ],
+   "anchor": [
+    36,
+    55
+   ]
+  },
+  "iso_observatory": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 236,
+    "y": 296,
+    "w": 68,
+    "h": 86
+   },
+   "footprint": [
+    22,
+    22
+   ],
+   "anchor": [
+    34,
+    58
+   ]
+  },
+  "iso_market": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 306,
+    "y": 296,
+    "w": 82,
+    "h": 82
+   },
+   "footprint": [
+    30,
+    26
+   ],
+   "anchor": [
+    39,
+    48
+   ]
+  },
+  "iso_castle": {
+   "sheet": "iso_town.png",
+   "frame": {
+    "x": 390,
+    "y": 296,
+    "w": 94,
+    "h": 106
+   },
+   "footprint": [
+    36,
+    30
+   ],
+   "anchor": [
+    44,
+    67
+   ]
+  },
+  "iso_pine": {
+   "sheet": "iso_props.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 34
+   },
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    11,
+    24
+   ]
+  },
+  "iso_oak": {
+   "sheet": "iso_props.png",
+   "frame": {
+    "x": 24,
+    "y": 0,
+    "w": 26,
+    "h": 32
+   },
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    13,
+    22
+   ]
+  },
+  "iso_bush": {
+   "sheet": "iso_props.png",
+   "frame": {
+    "x": 52,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    9,
+    8
+   ]
+  },
+  "iso_well": {
+   "sheet": "iso_props.png",
+   "frame": {
+    "x": 72,
+    "y": 0,
+    "w": 26,
+    "h": 36
+   },
+   "footprint": [
+    8,
+    8
+   ],
+   "anchor": [
+    13,
+    22
+   ]
+  },
+  "iso_lamp": {
+   "sheet": "iso_props.png",
+   "frame": {
+    "x": 100,
+    "y": 0,
+    "w": 14,
+    "h": 30
+   },
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    7,
+    22
+   ]
+  },
+  "iso_cart": {
+   "sheet": "iso_props.png",
+   "frame": {
+    "x": 116,
+    "y": 0,
+    "w": 30,
+    "h": 24
+   },
+   "footprint": [
+    10,
+    6
+   ],
+   "anchor": [
+    13,
+    10
+   ]
+  },
+  "iso_bench": {
+   "sheet": "iso_props.png",
+   "frame": {
+    "x": 148,
+    "y": 0,
+    "w": 22,
+    "h": 18
+   },
+   "footprint": [
+    7,
+    3
+   ],
+   "anchor": [
+    9,
+    7
+   ]
+  }
+ }
+}
