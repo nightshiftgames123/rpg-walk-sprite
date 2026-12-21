@@ -324,6 +324,17 @@ Cliffs (grass, sand, snow, cave) and room walls (dungeon, tavern, castle) come a
 `wings: "angel"` (white feathers) or `wings: "bat"` (membrane on finger bones) adds wings that beat as the character walks; color them with the `wings` role (base, ribs or feather lines, tips). `halo: true` adds a gold halo over the hair. Winged characters get 46 px wide frames (8 px each side for the wings, body still centered), so stamp them 8 px further left than a 30 px character to line them up.
 Example (examples/celestials.px.js, docs/celestials.png): an angel (long blonde hair, white robe, halo, angel wings, twin blades) and a succubus (horns, bat wings, dark coat, dagger), each shown first with only the older options and then with wings.
 
+## Character variety: beards, hairstyles, cat-folk, tails, weapons, skin tones
+
+- `beard: "short" | "long"` in the hair colors (short covers jaw and chin, long falls to the belt).
+- `hair` adds `"ponytail"`, `"bun"` (both on a smooth combed dome) and `"bald"` (a bare scalp with a shine).
+- `ears: "cat"` and `tail: "cat" | "demon"` (the demon tail uses the `wings` colors and has an arrow tip); tails sway with the walk.
+- `weapon` adds `"staff"` (glowing orb), `"spear"`, `"axe"` and `"bow"`; `shield: true` puts a kite shield on the off hand. In side view a staff, spear or axe is carried on the shoulder; they swing like the blades in the attack.
+- `colors.skin` takes a name: pale, fair, tan, brown, dark, green, blue, grey. `colors.hair` takes a name: black, brown, blonde, red, ginger, white, silver, blue, pink, green, purple. Hex lists still work.
+- New presets: `dwarf` (bald, long beard, axe and shield), `ranger` (ponytail, bow), `sage` (bun and beard, staff), `catfolk` (cat ears and tail, spear), `imp` (green, horns, demon tail), `guard` (beard, spear, shield, cape). Presets take overrides, e.g. `rpgChar("dwarf2", { preset: "dwarf", beard: "short", colors: { hair: "red" } })`.
+
+Example: examples/variety.px.js, docs/variety.png.
+
 ## Icons, interface and effects (rpgui.px.js)
 
 Include `rpgmonsters.px.js` first, then `rpgui.px.js`.
