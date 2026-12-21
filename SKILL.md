@@ -364,6 +364,19 @@ Make a new one with `isoBuilding(name, { X, Y, w, h }, (B) => { ... })` (footpri
 - Round parts: `B.cyl`, `B.cone`, `B.dome` and `B.round(cx, cy, z0, z1, radius(z), paint)` for any turned shape (the windmill's tapered tower).
 - Details: `B.chimney`, `B.crenels`, `B.ringCrenels`, `B.awning` / `B.awningR`, `B.lean` / `B.leanR` (porch roofs on posts), `B.stairs`, `B.sails`, `B.flag`, `B.finial` (ball or cross), `B.bush`, `B.pine`, `B.barrel`, `B.crate`, `B.produce`, `B.fence`, `B.post`.
 
+Ground tiles (rpgisoground.px.js, include it after rpgiso or rpgisotown):
+- 32x16 diamonds standing on a 6 px soil block that shows at the map's front edges.
+- Corner-matched pair sets like the flat autotiles: `ig_grass_path`, `ig_grass_cobble`, `ig_grass_water`, `ig_grass_sand`, `ig_sand_water`, `ig_grass_field`, `ig_grass_plaza`, `ig_cobble_plaza`. Water sets are 4-frame anims at 5 fps.
+- Tile i (0-15) is the corner mask: 1 top, 2 right, 4 bottom, 8 left corner of terrain b. 16-17 are plain a with flowers or pebbles, 18-19 plain b with details.
+- Make another pair with `isoGroundSet(name, a, b)`. Terrains: grass, path, cobble, sand, water, field, plaza.
+- Props: `iso_pine`, `iso_oak`, `iso_bush`, `iso_well`, `iso_lamp`, `iso_cart`, `iso_bench` (sheet `iso_props`).
+
+`isoMap(name, { corners, key, buildings, props })` builds a whole map scene.
+- `corners` is a grid of terrain letters, one per tile corner; a row is world y and a column is world x, so it shows rotated 45 degrees on screen.
+- Buildings and props are `[sprite, wx, wy]` with 16 world units per tile. They stand on the ground and are drawn back to front.
+- A tile whose corners mix three or four terrains (a path meeting the road at a grass verge) is made for the map on the fly.
+- Example: examples/isotown.px.js (docs/iso_town_map.png: 14 buildings, roads, a plaza with a well, a lake shore and a crop field); tile sets: docs/iso_ground.png.
+
 Every building is a few lines in rpgisotown.px.js, so a new roof color, an extra floor or more windows is a small edit. Preview: docs/iso_town.png.
 
 ## Icons, interface and effects (rpgui.px.js)
