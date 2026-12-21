@@ -335,6 +335,19 @@ Example (examples/celestials.px.js, docs/celestials.png): an angel (long blonde 
 
 Example: examples/variety.px.js, docs/variety.png.
 
+## Body types
+
+`body: "normal" | "dwarf" | "big" | "child" | "slim"` changes the build without changing anything else: every option, pose, direction and animation (hurt and death too) still works.
+
+- `dwarf`: shorter legs and torso, broad shoulders. Frames are 34 px wide.
+- `big`: heavy and broad (ogres, smiths, bouncers). Frames are 36 px wide.
+- `child`: a small body under a full-size head, 5 px shorter and a little narrower.
+- `slim`: 2 px narrower.
+
+The character is drawn at the standard size and each frame is then warped: rows are dropped from the legs and torso (everything above slides down, so feet stay on the ground line) and columns are added or removed at the middle of the body below the neck, so the head keeps its size. Wider bodies get wider frames, body still centered: stamp a dwarf 2 px and a big character 3 px further left than a normal one to line them up. Wings add their 8 px on top.
+
+Example: examples/bodies.px.js, docs/bodies.png (Benja and the guard in all five builds, then a real dwarf, a green ogre, a cat-folk child and a slim Eldrin).
+
 ## Icons, interface and effects (rpgui.px.js)
 
 Include `rpgmonsters.px.js` first, then `rpgui.px.js`.
