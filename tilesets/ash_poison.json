@@ -21,7 +21,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 1,
@@ -33,7 +34,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 2,
@@ -45,7 +47,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 3,
@@ -57,7 +60,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 32,
@@ -69,7 +73,8 @@
     "bl": 1,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 33,
@@ -81,7 +86,8 @@
     "bl": 1,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 34,
@@ -93,7 +99,8 @@
     "bl": 1,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 35,
@@ -105,7 +112,8 @@
     "bl": 1,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 64,
@@ -117,7 +125,8 @@
     "bl": 0,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 65,
@@ -129,7 +138,8 @@
     "bl": 0,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 66,
@@ -141,7 +151,8 @@
     "bl": 0,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 67,
@@ -153,7 +164,8 @@
     "bl": 0,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 96,
@@ -165,7 +177,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 97,
@@ -177,7 +190,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 98,
@@ -189,7 +203,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 99,
@@ -201,7 +216,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 128,
@@ -213,7 +229,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": true
+   "fill": true,
+   "decorated": false
   },
   {
    "id": 129,
@@ -225,7 +242,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": true
+   "fill": true,
+   "decorated": false
   },
   {
    "id": 130,
@@ -237,7 +255,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": true
+   "fill": true,
+   "decorated": false
   },
   {
    "id": 131,
@@ -249,7 +268,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": true
+   "fill": true,
+   "decorated": false
   }
  ]
 }

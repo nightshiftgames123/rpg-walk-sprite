@@ -1,6 +1,6 @@
 # Game-ready terrain tilesets
 
-Nine terrain pairs, each a 32 px autotile set that map editors can paint with: you paint "grass" or "water"
+Sixteen sets: nine terrain pairs, four cliffs and three kinds of room walls. The terrain pairs are each a 32 px autotile set that map editors can paint with: you paint "grass" or "water"
 and the editor picks the right border tile. Everything here is made by `export.js` from `tilesets.px.js`.
 
 | Set | Terrains | Animated |
@@ -15,11 +15,32 @@ and the editor picks the right border tile. Everything here is made by `export.j
 | ash_lava | lava, ashen ground | 8 frames |
 | ash_poison | poison pool, ashen ground | 8 frames |
 
+## Cliffs and room walls
+
+| Set | Low part | Raised part | Decorated faces |
+|---|---|---|---|
+| cliff_grass | grass | grassy plateau, earth face | vines, a cave mouth |
+| cliff_sand | sand | desert mesa, sandstone face | a hollow, a cave mouth |
+| cliff_snow | snow | snowy ledge, icy rock face | icicles, a cave mouth |
+| cliff_cave | cave floor | cave rock | a gold vein, a tunnel |
+| wall_dungeon | stone slabs | stone wall | a torch, chains |
+| wall_tavern | wood planks | plaster and timber wall | a window, a shelf of mugs |
+| wall_castle | marble | castle stone | a banner, a stained-glass window |
+
+These use the same corner tiles, with terrain names ground/cliff or floor/wall. Paint the raised part like any
+terrain: its top fills the area, a 32 px face appears along its south side, and its north and side edges get a rim.
+They have 24 tiles (6 rows): tiles 20-23 are decorated straight faces, the same corners as tile 3, which editors mix
+in now and then (probability 0.15).
+
+![Cliffs and walls](../docs/walls_cliffs.png)
+
+![A room and cliffs painted in Godot](../docs/walls_godot.png)
+
 ![Sample maps](../docs/autotiles.png)
 
 ## Files per set
 
-- `<set>.png`: the tiles, 4 columns x 5 rows of 32 px. Animated sets repeat that block 8 times to the right (frame f starts at column 4f).
+- `<set>.png`: the tiles, 4 columns x 5 rows of 32 px (6 rows for cliffs and walls). Animated sets repeat that block 8 times to the right (frame f starts at column 4f).
 - `<set>.tsx`: Tiled tileset with a corner Wang set ("Terrain" brush) and tile animations.
 - `<set>.tres`: Godot 4 TileSet with a match-corners terrain set and animations. Put it next to its PNG in your project.
 - `<set>.json`: the same layout for any other engine (Unity, GameMaker, Phaser, LDtk or your own code).
@@ -41,11 +62,13 @@ so big areas repeat less. Row r, column c holds tile `r * 4 + c`.
 - **Other engines:** read the `.json`; each tile lists its four corners.
 
 Tested: Godot 4.3 loads every `.tres` (terrains and animations), and its terrain painter filled a 16 x 16 map with no
-mismatched edges (docs/autotile_godot.png is a lake it painted). The `.tsx` files parse with pytiled-parser. They were
+mismatched edges for terrains, cliffs and walls alike (docs/autotile_godot.png is a lake it painted, docs/walls_godot.png a dungeon room and cliffs). The `.tsx` files parse with pytiled-parser. They were
 not opened in the Tiled editor itself.
 
 ## Rebuild or add a set
 
-Add a line to `tilesets.px.js`, for example `rpgAutotile("snow_path", "path", "snow", { seed: 100 })`, then run
+Add a line to `tilesets.px.js`, for example `rpgAutotile("snow_path", "path", "snow", { seed: 100 })` or
+`rpgWallset("wall_cellar", "wall_dungeon", { seed: 200 })`, then run
 `node tilesets/export.js`. Terrains: grass, path, cobble, sand, water, snow, ice, ash, flagstone, lava, poison
-(defined in `lib/rpgautotile.px.js`).
+(defined in `lib/rpgautotile.px.js`). Wall and cliff styles: cliff_grass, cliff_sand, cliff_snow, cliff_cave, wall_dungeon,
+wall_tavern, wall_castle (`AT_WALLS` in the same file; a style is a top, a face, a low ground and two decorations).

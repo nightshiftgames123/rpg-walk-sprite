@@ -21,7 +21,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 1,
@@ -33,7 +34,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 2,
@@ -45,7 +47,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 3,
@@ -57,7 +60,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 4,
@@ -69,7 +73,8 @@
     "bl": 1,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 5,
@@ -81,7 +86,8 @@
     "bl": 1,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 6,
@@ -93,7 +99,8 @@
     "bl": 1,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 7,
@@ -105,7 +112,8 @@
     "bl": 1,
     "br": 0
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 8,
@@ -117,7 +125,8 @@
     "bl": 0,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 9,
@@ -129,7 +138,8 @@
     "bl": 0,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 10,
@@ -141,7 +151,8 @@
     "bl": 0,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 11,
@@ -153,7 +164,8 @@
     "bl": 0,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 12,
@@ -165,7 +177,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 13,
@@ -177,7 +190,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 14,
@@ -189,7 +203,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 15,
@@ -201,7 +216,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": false
+   "fill": false,
+   "decorated": false
   },
   {
    "id": 16,
@@ -213,7 +229,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": true
+   "fill": true,
+   "decorated": false
   },
   {
    "id": 17,
@@ -225,7 +242,8 @@
     "bl": 0,
     "br": 0
    },
-   "fill": true
+   "fill": true,
+   "decorated": false
   },
   {
    "id": 18,
@@ -237,7 +255,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": true
+   "fill": true,
+   "decorated": false
   },
   {
    "id": 19,
@@ -249,7 +268,8 @@
     "bl": 1,
     "br": 1
    },
-   "fill": true
+   "fill": true,
+   "decorated": false
   }
  ]
 }

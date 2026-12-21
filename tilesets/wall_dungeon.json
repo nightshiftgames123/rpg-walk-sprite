@@ -1,0 +1,327 @@
+{
+ "image": "wall_dungeon.png",
+ "tileSize": 32,
+ "columns": 4,
+ "rows": 6,
+ "terrains": [
+  "floor",
+  "wall"
+ ],
+ "frames": 1,
+ "fps": 5,
+ "note": "corners: 0 = first terrain, 1 = second; an animated tile's frame f sits 4*f columns to the right",
+ "tiles": [
+  {
+   "id": 0,
+   "column": 0,
+   "row": 0,
+   "corners": {
+    "tl": 0,
+    "tr": 0,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 1,
+   "column": 1,
+   "row": 0,
+   "corners": {
+    "tl": 1,
+    "tr": 0,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 2,
+   "column": 2,
+   "row": 0,
+   "corners": {
+    "tl": 0,
+    "tr": 1,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 3,
+   "column": 3,
+   "row": 0,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 4,
+   "column": 0,
+   "row": 1,
+   "corners": {
+    "tl": 0,
+    "tr": 0,
+    "bl": 1,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 5,
+   "column": 1,
+   "row": 1,
+   "corners": {
+    "tl": 1,
+    "tr": 0,
+    "bl": 1,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 6,
+   "column": 2,
+   "row": 1,
+   "corners": {
+    "tl": 0,
+    "tr": 1,
+    "bl": 1,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 7,
+   "column": 3,
+   "row": 1,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 1,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 8,
+   "column": 0,
+   "row": 2,
+   "corners": {
+    "tl": 0,
+    "tr": 0,
+    "bl": 0,
+    "br": 1
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 9,
+   "column": 1,
+   "row": 2,
+   "corners": {
+    "tl": 1,
+    "tr": 0,
+    "bl": 0,
+    "br": 1
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 10,
+   "column": 2,
+   "row": 2,
+   "corners": {
+    "tl": 0,
+    "tr": 1,
+    "bl": 0,
+    "br": 1
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 11,
+   "column": 3,
+   "row": 2,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 0,
+    "br": 1
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 12,
+   "column": 0,
+   "row": 3,
+   "corners": {
+    "tl": 0,
+    "tr": 0,
+    "bl": 1,
+    "br": 1
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 13,
+   "column": 1,
+   "row": 3,
+   "corners": {
+    "tl": 1,
+    "tr": 0,
+    "bl": 1,
+    "br": 1
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 14,
+   "column": 2,
+   "row": 3,
+   "corners": {
+    "tl": 0,
+    "tr": 1,
+    "bl": 1,
+    "br": 1
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 15,
+   "column": 3,
+   "row": 3,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 1,
+    "br": 1
+   },
+   "fill": false,
+   "decorated": false
+  },
+  {
+   "id": 16,
+   "column": 0,
+   "row": 4,
+   "corners": {
+    "tl": 0,
+    "tr": 0,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": true,
+   "decorated": false
+  },
+  {
+   "id": 17,
+   "column": 1,
+   "row": 4,
+   "corners": {
+    "tl": 0,
+    "tr": 0,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": true,
+   "decorated": false
+  },
+  {
+   "id": 18,
+   "column": 2,
+   "row": 4,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 1,
+    "br": 1
+   },
+   "fill": true,
+   "decorated": false
+  },
+  {
+   "id": 19,
+   "column": 3,
+   "row": 4,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 1,
+    "br": 1
+   },
+   "fill": true,
+   "decorated": false
+  },
+  {
+   "id": 20,
+   "column": 0,
+   "row": 5,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": true
+  },
+  {
+   "id": 21,
+   "column": 1,
+   "row": 5,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": true
+  },
+  {
+   "id": 22,
+   "column": 2,
+   "row": 5,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": true
+  },
+  {
+   "id": 23,
+   "column": 3,
+   "row": 5,
+   "corners": {
+    "tl": 1,
+    "tr": 1,
+    "bl": 0,
+    "br": 0
+   },
+   "fill": false,
+   "decorated": true
+  }
+ ]
+}

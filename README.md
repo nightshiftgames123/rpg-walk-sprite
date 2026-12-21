@@ -28,9 +28,11 @@ mix-and-match hair, ears, outfits, scarves, cloaks, weapons and bags. Matching t
 
 ## Game-ready tilesets
 
-`tilesets/` has nine terrain autotile sets with Tiled, Godot 4 and JSON files, ready to paint maps with. See [tilesets/README.md](tilesets/README.md).
+`tilesets/` has sixteen autotile sets (terrains, cliffs and room walls) with Tiled, Godot 4 and JSON files, ready to paint maps with. See [tilesets/README.md](tilesets/README.md).
 
 ![Autotile sample maps](docs/autotiles.png)
+
+![Cliffs and walls](docs/walls_cliffs.png)
 
 ## Play the demo game
 
