@@ -348,6 +348,24 @@ The character is drawn at the standard size and each frame is then warped: rows 
 
 Example: examples/bodies.px.js, docs/bodies.png (Benja and the guard in all five builds, then a real dwarf, a green ogre, a cat-folk child and a slim Eldrin).
 
+## Isometric buildings (rpgiso.px.js, rpgisotown.px.js)
+
+A second camera: isometric 2:1 buildings for town maps and strategy or city-builder views. `rpgiso.px.js` is a small 3D-to-pixel engine and `rpgisotown.px.js` uses it for 24 buildings (sprites `iso_*`, sheet `iso_town`):
+- cottage_blue, house_red, house_teal, shop_corner, watchtower, cottage_thatch
+- townhouse_purple, chapel_dome, hall_blue, windmill, house_green, church
+- guildhall, inn, tower_round, cottage_ivy, clockhall, farmhouse
+- shop_teal, cabin, shop_purple, observatory, market, castle
+
+Colors are hex ramps (`ISO_R.blue`, `ISO_R.stone`...), so the file needs no palette keys and mixes with every other lib.
+
+Make a new one with `isoBuilding(name, { X, Y, w, h }, (B) => { ... })` (footprint X x Y, canvas w x h). World axes: x to the lower right, y to the lower left, z up, 1 unit = 1 px. The +y wall is the lit left wall, the +x wall the shaded right wall. Parts are painted back to front in call order:
+- `B.box(x, y, z, w, d, h, { L, R, T, Lops, Rops })`: walls. L and R are materials (`isoMat.plaster({ bay, floors })` timber frame, `isoMat.stone()`, `isoMat.brick()`, `isoMat.logs()`, `isoMat.planks()`, `isoIvy(mat)`). The ops lists put openings on them: `{ u, v, w, h, kind }` with kind win (options box, shutters), door, arch, shop, round, clock, banner, sign; u is measured from the wall's left edge on screen, v from the bottom.
+- Roofs: `B.gable(x, y, z, w, d, rh, { axis: "x" | "y", roof, kind: "thatch", dormers: [u...], ops })` and `B.hip(...)`. Both return a cut function: pass it to a chimney or a tower so the part is hidden where it enters the roof.
+- Round parts: `B.cyl`, `B.cone`, `B.dome` and `B.round(cx, cy, z0, z1, radius(z), paint)` for any turned shape (the windmill's tapered tower).
+- Details: `B.chimney`, `B.crenels`, `B.ringCrenels`, `B.awning` / `B.awningR`, `B.lean` / `B.leanR` (porch roofs on posts), `B.stairs`, `B.sails`, `B.flag`, `B.finial` (ball or cross), `B.bush`, `B.pine`, `B.barrel`, `B.crate`, `B.produce`, `B.fence`, `B.post`.
+
+Every building is a few lines in rpgisotown.px.js, so a new roof color, an extra floor or more windows is a small edit. Preview: docs/iso_town.png.
+
 ## Icons, interface and effects (rpgui.px.js)
 
 Include `rpgmonsters.px.js` first, then `rpgui.px.js`.
