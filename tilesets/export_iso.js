@@ -98,7 +98,10 @@ for (const sheet of ["iso_town", "iso_props"]) {
   const meta = JSON.parse(fs.readFileSync(path.join(tmp, `${sheet}.json`), "utf8"))
   for (const [n, v] of Object.entries(meta.frames)) things[n] = { sheet: `${sheet}.png`, frame: v.frame, ...anchors[n] }
 }
-// animated buildings (the turning windmill): their own strip, every frame listed with its duration
+// animated buildings (the turning windmill, the _live versions): their own strip, every frame listed with its duration
+// <name>_live: smoke and flags moving, 16 px taller at the top than the still picture
+for (const n of Object.keys(anchors)) if (fs.existsSync(path.join(tmp, "anims", `${n}_live.json`)))
+  anchors[n + "_live"] = { ...anchors[n], anchor: [anchors[n].anchor[0], anchors[n].anchor[1] + 16] }
 for (const n of Object.keys(anchors).filter((n) => !things[n])) {
   const metaPath = path.join(tmp, "anims", `${n}.json`)
   if (!fs.existsSync(metaPath)) continue

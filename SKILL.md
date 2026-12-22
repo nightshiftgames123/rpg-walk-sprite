@@ -356,6 +356,7 @@ A second camera: isometric 2:1 buildings for town maps and strategy or city-buil
 - guildhall, inn, tower_round, cottage_ivy, clockhall, farmhouse
 - shop_teal, cabin, shop_purple, observatory, market, castle
 
+Every building with a chimney or a flag also gets `<name>_live`, an 8-frame animation at 10 fps (13 of them) with smoke rising and drifting from each chimney and flags waving. It is 16 px taller at the top for the smoke; its anchor is in `ISO_ANCHOR`. `isoMap` uses the live versions unless you pass `live: false`.
 `iso_windmill_turning` is the windmill as an animation: the sails turn a quarter turn over 8 frames at 10 fps and loop seamlessly. Any building can be animated the same way: give `isoBuilding` `frames` and `fps`, and its function gets the frame number as a second argument.
 
 Colors are hex ramps (`ISO_R.blue`, `ISO_R.stone`...), so the file needs no palette keys and mixes with every other lib.
