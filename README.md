@@ -48,7 +48,7 @@ git clone --depth 1 https://github.com/uilianks/pxl ~/.claude/skills/pxl
 git clone --depth 1 https://github.com/nightshiftgames123/rpg-walk-sprite ~/.claude/skills/rpg-walk-sprite
 ```
 
-Then ask Claude Code for an RPG character. See [SKILL.md](SKILL.md) for the options.
+Then ask Claude Code for an RPG character. See [SKILL.md](SKILL.md) for the character options and [references/](references/) for places, monsters, tilesets, isometric buildings and the game.
 
 ## Use by hand
 
