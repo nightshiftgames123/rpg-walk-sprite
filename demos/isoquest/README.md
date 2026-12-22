@@ -1,7 +1,7 @@
 # Iso Quest
 
 A small browser game made only with this skill's libraries: Eldrin walks through **Brightwater Village**
-(isometric buildings from `rpgisotown`, ground from `rpgisoground`, villagers made with `rpgChar` presets) and,
+(isometric buildings from `rpgisotown`, drawn at 2x so houses tower over the people, ground from `rpgisoground`, villagers made with `rpgChar` presets) and,
 through the glowing gate on the east road, into **Gravenspire** (the evil iso set in `rpgisodark`), fighting
 slimes, bats, skeletons, ghosts and cultists up to the necromancer.
 

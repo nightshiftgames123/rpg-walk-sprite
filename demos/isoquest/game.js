@@ -2,6 +2,7 @@
 // necromancer. All art comes from the rpg-walk-sprite libraries (built by build.js into assets/).
 "use strict"
 const Q = window.QUEST, T = Q.T, N = Q.N, SIZE = N * T
+const K = 2                                                     // the world (ground, buildings) is drawn K times bigger than the people
 const cv = document.getElementById("c"), out = cv.getContext("2d")
 const view = document.createElement("canvas"), g = view.getContext("2d")
 const IMG = {}
@@ -73,14 +74,14 @@ const blockedHard = (x, y) => x < 3 || y < 3 || x > SIZE - 3 || y > SIZE - 3
 
 // ---------- monsters and people ----------
 const KINDS = {
-  slime: { mon: "slime", hp: 2, speed: 20, aggro: 70, dmg: 1 },
-  slime_blue: { mon: "slime_blue", flash: "slime", hp: 2, speed: 24, aggro: 70, dmg: 1 },
-  slime_red: { mon: "slime_red", flash: "slime", hp: 3, speed: 22, aggro: 80, dmg: 1 },
-  bat: { mon: "bat", hp: 1, speed: 42, aggro: 90, dmg: 1, fly: 14 },
-  skeleton: { mon: "skeleton", hp: 3, speed: 26, aggro: 90, dmg: 1 },
-  ghost: { mon: "ghost", hp: 3, speed: 22, aggro: 100, dmg: 1, fly: 6 },
-  cultist: { char: "cultist", hp: 4, speed: 30, aggro: 100, dmg: 1 },
-  necromancer: { char: "necromancer", hp: 12, speed: 24, aggro: 130, dmg: 2 },
+  slime: { mon: "slime", hp: 2, speed: 15, aggro: 70, dmg: 1 },
+  slime_blue: { mon: "slime_blue", flash: "slime", hp: 2, speed: 18, aggro: 70, dmg: 1 },
+  slime_red: { mon: "slime_red", flash: "slime", hp: 3, speed: 16, aggro: 80, dmg: 1 },
+  bat: { mon: "bat", hp: 1, speed: 32, aggro: 90, dmg: 1, fly: 14 },
+  skeleton: { mon: "skeleton", hp: 3, speed: 20, aggro: 90, dmg: 1 },
+  ghost: { mon: "ghost", hp: 3, speed: 16, aggro: 100, dmg: 1, fly: 6 },
+  cultist: { char: "cultist", hp: 4, speed: 22, aggro: 100, dmg: 1 },
+  necromancer: { char: "necromancer", hp: 12, speed: 18, aggro: 130, dmg: 2 },
 }
 function spawn(kind, x, y, extra = {}) {
   const K = KINDS[kind]
@@ -101,12 +102,12 @@ function frameOf(name, t, loop = true) {
   const ms = fr[0][5] || 100, i = Math.floor(t / ms)
   return fr[loop ? i % fr.length : Math.min(i, fr.length - 1)]
 }
-function drawFrame(f, x, y, flip = false, alpha = 1) {
+function drawFrame(f, x, y, flip = false, alpha = 1, k = 1) {
   if (!f) return
-  const [sheet, sx, sy, w, h] = f
+  const [sheet, sx, sy, w0, h0] = f, w = w0 * k, h = h0 * k
   g.globalAlpha = alpha
-  if (flip) { g.save(); g.translate(Math.round(x) + w, Math.round(y)); g.scale(-1, 1); g.drawImage(IMG[sheet], sx, sy, w, h, 0, 0, w, h); g.restore() }
-  else g.drawImage(IMG[sheet], sx, sy, w, h, Math.round(x), Math.round(y), w, h)
+  if (flip) { g.save(); g.translate(Math.round(x) + w, Math.round(y)); g.scale(-1, 1); g.drawImage(IMG[sheet], sx, sy, w0, h0, 0, 0, w, h); g.restore() }
+  else g.drawImage(IMG[sheet], sx, sy, w0, h0, Math.round(x), Math.round(y), w, h)
   g.globalAlpha = 1
 }
 function entSprite(e) {                              // -> [frame, dx, dy, flip, alpha] relative to the feet
@@ -126,20 +127,20 @@ function entSprite(e) {                              // -> [frame, dx, dy, flip,
 function render() {
   const [psx, psy] = toScreen(player.x, player.y)
   const G = map.ground, gimg = IMG["ground_" + mapName]
-  const camX = Math.round(G.ox + psx - VW / 2), camY = Math.round(G.oy + psy - VH / 2 - 10)
+  const camX = Math.round((G.ox + psx) * K - VW / 2), camY = Math.round((G.oy + psy) * K - VH / 2 - 10)
   g.fillStyle = mapName === "evil" ? "#0c0a10" : "#10141a"; g.fillRect(0, 0, VW, VH)
   const gw = gimg.width / G.frames, gf = Math.floor((now * 1000) / G.ms) % G.frames
-  g.drawImage(gimg, gf * gw, 0, gw, gimg.height, -camX, -camY, gw, gimg.height)
-  const W = (wx, wy) => { const [x, y] = toScreen(wx, wy); return [G.ox + x - camX, G.oy + y - camY] }
+  g.drawImage(gimg, gf * gw, 0, gw, gimg.height, -camX, -camY, gw * K, gimg.height * K)
+  const W = (wx, wy) => { const [x, y] = toScreen(wx, wy); return [(G.ox + x) * K - camX, (G.oy + y) * K - camY] }
 
   // portal: a swirling ring of light
   const [ppx, ppy] = W(...map.portal.at)
   for (let i = 0; i < 14; i++) {
-    const a = now * 3 + (i / 14) * Math.PI * 2, r = 9
+    const a = now * 3 + (i / 14) * Math.PI * 2, r = 15
     g.fillStyle = i % 2 ? "#c070ff" : "#8fe0ff"
-    g.fillRect(Math.round(ppx + Math.cos(a) * r), Math.round(ppy - 14 + Math.sin(a) * r * 1.4), 2, 2)
+    g.fillRect(Math.round(ppx + Math.cos(a) * r), Math.round(ppy - 22 + Math.sin(a) * r * 1.4), 2, 2)
   }
-  g.fillStyle = "rgba(170,110,255,0.25)"; g.beginPath(); g.ellipse(ppx, ppy - 14, 7, 11, 0, 0, 7); g.fill()
+  g.fillStyle = "rgba(170,110,255,0.25)"; g.beginPath(); g.ellipse(ppx, ppy - 22, 12, 20, 0, 0, 7); g.fill()
 
   // shadows
   g.fillStyle = "rgba(0,0,0,0.3)"
@@ -147,14 +148,14 @@ function render() {
   for (const p of pickups) { const [x, y] = W(p.x, p.y); g.beginPath(); g.ellipse(x, y, 5, 2, 0, 0, 7); g.fill() }
 
   // depth sort: buildings back to front; each person goes after the last overlapping building it stands in front of
-  const items = things.map((t) => { const [x, y] = W(t.wx, t.wy); const f = frameOf(t.s, now * 1000); return { t, f, x: x - t.ox, y: y - t.oy, after: [] } })
+  const items = things.map((t) => { const [x, y] = W(t.wx, t.wy); const f = frameOf(t.s, now * 1000); return { t, f, x: x - t.ox * K, y: y - t.oy * K, after: [] } })
   const before = []
   for (const e of [player, ...ents, ...pickups]) {
     const [ex, ey] = W(e.x, e.y)
     let idx = -1
     items.forEach((it, i) => {
       const t = it.t, inFront = e.x >= t.wx + t.X || e.y >= t.wy + t.Y
-      const over = ex + 16 > it.x && ex - 16 < it.x + it.f[3] && ey > it.y && ey - 44 < it.y + it.f[4]
+      const over = ex + 16 > it.x && ex - 16 < it.x + it.f[3] * K && ey > it.y && ey - 44 < it.y + it.f[4] * K
       if (over && inFront) idx = i
     })
     ;(idx < 0 ? before : items[idx].after).push({ e, ex, ey })
@@ -171,7 +172,7 @@ function render() {
   }
   const order = (a, b) => a.e.x + a.e.y - (b.e.x + b.e.y)
   before.sort(order).forEach(drawEnt)
-  for (const it of items) { drawFrame(it.f, it.x, it.y); it.after.sort(order).forEach(drawEnt) }
+  for (const it of items) { drawFrame(it.f, it.x, it.y, false, 1, K); it.after.sort(order).forEach(drawEnt) }
 
   for (const f of fx) { const [x, y] = W(f.x, f.y); const fr = frameOf(f.name, (now - f.t) * 1000, false); if (fr) drawFrame(fr, x - fr[3] / 2, y - fr[4] / 2 - f.lift, f.flip) }
 
@@ -197,8 +198,8 @@ function render() {
     out.font = `bold ${size * S}px "Trebuchet MS", sans-serif`; out.textAlign = align; out.lineWidth = Math.max(2, S * 1.5)
     out.strokeStyle = "#140c10"; out.strokeText(s, x * S, y * S); out.fillStyle = col; out.fillText(s, x * S, y * S)
   }
-  for (const e of ents) if (e.kind === "npc" && dist(e, player) < 30) { const [x, y] = W(e.x, e.y); text(e.say, Math.max(70, Math.min(VW - 70, x)), y - 48, 6) }
-  if (dist(player, { x: map.portal.at[0], y: map.portal.at[1] }) < 50) text(map.portal.label, ppx, ppy - 30, 6, "#d8b0ff")
+  for (const e of ents) if (e.kind === "npc" && dist(e, player) < 20) { const [x, y] = W(e.x, e.y); text(e.say, Math.max(70, Math.min(VW - 70, x)), y - 48, 6) }
+  if (dist(player, { x: map.portal.at[0], y: map.portal.at[1] }) < 50) text(map.portal.label, ppx, ppy - 48, 6, "#d8b0ff")
   if (boss) text("Necromancer", VW / 2, VH - 17, 6, "#e0b8ff")
   if (banner && banner.t > now) text(banner.text, VW / 2, 40, banner.big ? 14 : 11, banner.col || "#fff3d0")
   if (now < 7) text(isTouch ? "Drag on the left to move, tap the right to attack" : "Arrows / WASD to move, Space or J to attack", VW / 2, VH - 24, 6, "#c8c0b0")
@@ -242,19 +243,19 @@ function update(dt) {
       const [fx0, fy0] = FACE_VEC[P.face]
       for (const e of ents) if (e.enemy && e.state !== "dead") {
         const [sx, sy] = toScreen(e.x - P.x, e.y - P.y), l = Math.hypot(sx, sy) || 1
-        if (dist(e, P) < 24 && (sx * fx0 + sy * fy0) / l > -0.3) hurt(e, 1, P)
+        if (dist(e, P) < 15 && (sx * fx0 + sy * fy0) / l > -0.3) hurt(e, 1, P)
       }
     }
     if (!busy) {
       if (dx || dy) {
-        const [wx, wy] = screenToWorld(dx, dy), sp = 52 * dt
+        const [wx, wy] = screenToWorld(dx, dy), sp = 40 * dt
         moveBy(P, wx * sp, wy * sp); P.face = facingOf(dx, dy, P.face)
         if (P.state !== "walk") { P.state = "walk"; P.st = now }
       } else if (P.state !== "idle") { P.state = "idle"; P.st = now }
     }
     const ft = flags[Math.floor(P.y / T) * N + Math.floor(P.x / T)]
     if (ft === 2) hurt(P, 1, { x: P.x - 1, y: P.y })                        // poison burns
-    if (dist(P, { x: map.portal.at[0], y: map.portal.at[1] }) < 11) { sfx(660, 0.3, "sine"); loadMap(map.portal.to, map.portal.arrive); return }
+    if (dist(P, { x: map.portal.at[0], y: map.portal.at[1] }) < 7) { sfx(660, 0.3, "sine"); loadMap(map.portal.to, map.portal.arrive); return }
     for (const p of pickups.slice()) if (dist(p, P) < 9) { P.hp = Math.min(P.max, P.hp + (p.pick === "item_potion" ? 3 : 1)); pickups.splice(pickups.indexOf(p), 1); sfx(880, 0.12, "sine") }
   }
 
@@ -262,13 +263,13 @@ function update(dt) {
   for (const e of ents) {
     if (e.state === "dead") { if (e.char && now - e.st > 2) e.fade = Math.max(0, 1 - (now - e.st - 2)); continue }
     if (e.kind === "npc") {                          // wander near home, stop to face the player
-      if (dist(e, P) < 30) { const [sx, sy] = toScreen(P.x - e.x, P.y - e.y); e.face = facingOf(sx, sy, e.face); if (e.state !== "idle") { e.state = "idle"; e.st = now }; continue }
+      if (dist(e, P) < 20) { const [sx, sy] = toScreen(P.x - e.x, P.y - e.y); e.face = facingOf(sx, sy, e.face); if (e.state !== "idle") { e.state = "idle"; e.st = now }; continue }
       e.wait -= dt
-      if (e.wait <= 0 && !e.goal) { e.goal = [e.home[0] + (Math.random() - 0.5) * 40, e.home[1] + (Math.random() - 0.5) * 40]; e.state = "walk"; e.st = now }
+      if (e.wait <= 0 && !e.goal) { e.goal = [e.home[0] + (Math.random() - 0.5) * 24, e.home[1] + (Math.random() - 0.5) * 24]; e.state = "walk"; e.st = now }
       if (e.goal) {
         const gx = e.goal[0] - e.x, gy = e.goal[1] - e.y, l = Math.hypot(gx, gy)
         if (l < 2 || e.stuck > 2) { e.goal = null; e.stuck = 0; e.wait = 1 + Math.random() * 3; e.state = "idle"; e.st = now; continue }
-        const ox = e.x, oy = e.y; moveBy(e, (gx / l) * 16 * dt, (gy / l) * 16 * dt)
+        const ox = e.x, oy = e.y; moveBy(e, (gx / l) * 12 * dt, (gy / l) * 12 * dt)
         if (Math.hypot(e.x - ox, e.y - oy) < 0.05) e.stuck = (e.stuck || 0) + dt
         const [sx, sy] = toScreen(gx, gy); e.face = facingOf(sx, sy, e.face)
       }
@@ -279,11 +280,11 @@ function update(dt) {
     if (alive && d < e.aggro) e.aggroed = true
     if (e.aggroed && (!alive || d > e.aggro * 1.8)) e.aggroed = false
     const acting = (e.state === "attack" && now - e.st < 0.4) || (e.state === "hurt" && now - e.st < 0.25) || (e.state === "cast" && now - e.st < 0.6)
-    if (e.char && e.state === "attack" && !e.hit && now - e.st > 0.2) { e.hit = true; if (dist(e, P) < 20) hurt(P, e.dmg, e) }
+    if (e.char && e.state === "attack" && !e.hit && now - e.st > 0.2) { e.hit = true; if (dist(e, P) < 13) hurt(P, e.dmg, e) }
     if (acting) continue
     if (e.boss && e.aggroed && e.cd <= 0 && Math.random() < 0.02) {          // the necromancer raises a skeleton
       e.state = "cast"; e.st = now; e.cd = 1.2; sfx(200, 0.4, "sawtooth")
-      const a = Math.random() * 6.28, s = spawn("skeleton", e.x + Math.cos(a) * 20, e.y + Math.sin(a) * 20, { aggroed: true })
+      const a = Math.random() * 6.28, s = spawn("skeleton", e.x + Math.cos(a) * 14, e.y + Math.sin(a) * 14, { aggroed: true })
       if (!solidAt(s.x, s.y)) { map.live.push(s); ents.push(s); fx.push({ name: "fx_poof", x: s.x, y: s.y, t: now, lift: 8 }) }
       continue
     }
@@ -291,7 +292,7 @@ function update(dt) {
     if (e.aggroed && alive) { gx = P.x - e.x; gy = P.y - e.y }
     else { gx = e.home[0] + Math.sin(now * 0.5 + e.wob) * 14 - e.x; gy = e.home[1] + Math.cos(now * 0.4 + e.wob) * 14 - e.y; sp *= 0.4 }
     const l = Math.hypot(gx, gy)
-    if (e.aggroed && alive && l < (e.char ? 14 : 9)) {
+    if (e.aggroed && alive && l < (e.char ? 9 : 6)) {
       if (e.cd <= 0) {
         e.cd = e.boss ? 1.1 : 1.3
         if (e.char) { e.state = "attack"; e.st = now; e.hit = false } else hurt(P, e.dmg, e)
@@ -308,7 +309,7 @@ function update(dt) {
   const live = ents.filter((e) => e.enemy && e.state !== "dead")
   for (const a of live) for (const o of [...live, P]) {
     if (o === a) continue
-    const dx = a.x - o.x, dy = a.y - o.y, l = Math.hypot(dx, dy), m = o === P ? 7 : 10
+    const dx = a.x - o.x, dy = a.y - o.y, l = Math.hypot(dx, dy), m = o === P ? 5 : 7
     if (l > 0.01 && l < m) moveBy(a, (dx / l) * (m - l) * 0.3, (dy / l) * (m - l) * 0.3)
   }
   fx = fx.filter((f) => now - f.t < 0.6)
