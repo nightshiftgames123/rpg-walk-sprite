@@ -33,3 +33,15 @@ Ground tiles (rpgisoground.px.js, include it after rpgiso or rpgisotown):
 For game engines: `node tilesets/export_iso.js` writes tilesets/iso/ with a Tiled .tsx and a Godot 4 .tres per ground set, isometric with corner terrains and water animations, plus the building and prop sheets with buildings.json (anchors for standing them on cells). See tilesets/README.md.
 
 Every building is a few lines in rpgisotown.px.js, so a new roof color, an extra floor or more windows is a small edit. Preview: docs/iso_town.png.
+
+## The evil town in isometric (rpgisodark.px.js)
+
+Include after rpgisotown and rpgisoground.
+- Terrains `ash` (dead ground with bone chips), `flag` (black flagstones), `lava` and `poison` (both 4-frame anims), with sets `ig_ash_flag`, `ig_ash_lava`, `ig_ash_poison`, `ig_flag_lava`; `isoMap` takes them like the others (`key: { a: "ash", s: "flag", l: "lava", x: "poison" }`).
+- Buildings with glowing windows: `iso_dark_spire`, `iso_dark_cathedral`, `iso_dark_house` (green glow, chimney), `iso_dark_house_red`, `iso_dark_tower` (red flag), `iso_dark_crypt`; the house and tower get `_live` versions too. Props: `iso_dead_tree`, `iso_grave`, `iso_skullpike`, `iso_brazier` (purple fire, animated). Sheet `iso_dark`.
+- `glowing(ramp, fn)` wraps a building function so its windows use a glow ramp (`ISO_R.glow_green`, `glow_red`, `glow_purple`); `ISO_R.obsidian` and `ISO_R.bone` are the dark stone and bone ramps.
+
+## A playable iso game: demos/isoquest/
+
+Iso Quest puts characters on these maps: a village and the dark town, villagers who talk, monsters and cultists, a necromancer boss, and one hero to move and fight with. `demos/isoquest/layout.js` holds the maps, `build.js` turns them into sprite sheets and data (`console.log("ANCHORS" + JSON.stringify(ISO_ANCHOR))` in the .px.js hands the building anchors to the build), and `game.js` shows how to draw characters among iso buildings: sort buildings by their front corner (wx + wy + X + Y) and draw each character after the last building it overlaps on screen and stands in front of (x >= wx + X or y >= wy + Y).
+

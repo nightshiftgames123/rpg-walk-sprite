@@ -22,10 +22,10 @@ This file covers characters. For anything else, read the matching file in `refer
 | rooms and outdoor scenes: tavern, village, evil town, dungeon, cities, castle/home/shop interiors, forest, snow, desert, coast, caves | `references/places.md` |
 | monsters, beasts, the dragon, items, spell effects, weather, the pixel font, icons and interface | `references/creatures-ui.md` |
 | tilesets for a game engine (Tiled, Godot): terrain autotiles, cliffs, room walls | `references/tilesets.md` and `tilesets/README.md` |
-| isometric buildings, iso ground tiles, iso town maps, animated buildings, iso export | `references/isometric.md` |
+| isometric buildings, iso ground tiles, iso town maps (bright or evil), animated buildings, iso export, an iso game with characters | `references/isometric.md` |
 | a full game, or how the art goes into one (Spires of Night) | `references/game.md` |
 
-Every lib is in `lib/` (`rpgchar`, `rpgtiles`, `rpgvillage`, `rpgdark`, `rpgdungeon`, `rpginterior`, `rpgbiomes`, `rpgcoast`, `rpgmonsters`, `rpgbeasts`, `rpgfx`, `rpgfont`, `rpgui`, `rpgautotile`, `rpgiso`, `rpgisotown`, `rpgisoground`); worked examples are in `examples/`, previews in `docs/`. Include libs with absolute paths. Timing rule for every animation: use 4, 5, 8, 10 or 20 fps (they share a 25 ms step, so mixed scenes loop cleanly).
+Every lib is in `lib/` (`rpgchar`, `rpgtiles`, `rpgvillage`, `rpgdark`, `rpgdungeon`, `rpginterior`, `rpgbiomes`, `rpgcoast`, `rpgmonsters`, `rpgbeasts`, `rpgfx`, `rpgfont`, `rpgui`, `rpgautotile`, `rpgiso`, `rpgisotown`, `rpgisoground`, `rpgisodark`); worked examples are in `examples/`, previews in `docs/`. Include libs with absolute paths. Timing rule for every animation: use 4, 5, 8, 10 or 20 fps (they share a 25 ms step, so mixed scenes loop cleanly).
 
 ## Workflow
 
