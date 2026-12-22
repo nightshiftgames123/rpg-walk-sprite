@@ -1,82 +1,91 @@
-// The two maps of Iso Quest. Each map is a grid of tile corners (row = world y, column = world x, 16 world units
-// per tile), the buildings and props standing on it ([sprite, wx, wy]), and who lives there.
-const N = 24                                                   // tiles per side
+// The two maps of Iso Quest, drawn big: buildings at 5x (a door fits a character), trees at 3x, props at 2x.
+// Each map is a grid of tile corners (row = world y, column = world x, 16 world units per tile), the buildings and
+// props standing on it ([sprite, wx, wy], in world units), and who lives there.
+const N = 56                                                   // tiles per side
+const T = 16, u = (t) => Math.round(t * T)                     // tiles -> world units
 const grid = (fill, paint) => {
   const g = [...Array(N + 1)].map(() => Array(N + 1).fill(fill))
   for (let y = 0; y <= N; y++) for (let x = 0; x <= N; x++) { const ch = paint(x, y); if (ch) g[y][x] = ch }
   return g.map((r) => r.join(""))
 }
-const T = 16, at = (tx, ty) => [tx * T, ty * T]                // world position of a tile corner
+const at = (tx, ty) => [u(tx), u(ty)]
 
-// ---------- the village: a cobbled high street, a plaza with a well, a lake, a crop field ----------
+// ---------- the village: a cobbled high street, a lane, a plaza with a well, a lake, a crop field ----------
 const village = {
   title: "Brightwater Village",
   key: { g: "grass", d: "path", c: "cobble", w: "water", f: "field", p: "plaza" },
   corners: grid("g", (x, y) => {
-    if ((x - 3) ** 2 / 16 + (y - 19) ** 2 / 12 <= 1) return "w"                 // the lake, bottom left
-    if (x >= 17 && x <= 22 && y >= 2 && y <= 7) return "f"                       // crop field, top right
-    if (x >= 9 && x <= 14 && y >= 9 && y <= 14) return "p"                       // plaza
-    if (y >= 11 && y <= 12) return "c"                                           // high street, west to east
-    if (x >= 11 && x <= 12) return "d"                                           // lane, north to south
+    if ((x - 10) ** 2 / 49 + (y - 49) ** 2 / 25 <= 1) return "w"                // the lake, south-west
+    if (x >= 40 && x <= 54 && y >= 3 && y <= 15) return "f"                      // crop field, north-east
+    if (x >= 22 && x <= 35 && y >= 22 && y <= 35) return "p"                     // plaza
+    if (y >= 27 && y <= 30) return "c"                                           // high street, west to east
+    if (x >= 27 && x <= 30) return "d"                                           // lane, north to south
     return null
   }),
   buildings: [
-    ["iso_inn", ...at(4, 3)], ["iso_cottage_blue", ...at(7, 6)], ["iso_house_red", ...at(13, 6)],
-    ["iso_church", ...at(1, 7)], ["iso_shop_corner", ...at(15, 13)], ["iso_guildhall", ...at(2.5, 13)],
-    ["iso_house_green", ...at(14, 18)], ["iso_cottage_thatch", ...at(18, 15)], ["iso_windmill_turning", ...at(19.5, 8)],
-    ["iso_market", ...at(7, 16.5)],
+    ["iso_church", ...at(3, 3)], ["iso_inn", ...at(13, 13)], ["iso_cottage_blue", ...at(3, 16)],
+    ["iso_shop_corner", ...at(32, 14)], ["iso_windmill_turning", ...at(46, 17.5)],
+    ["iso_guildhall", ...at(4, 33)], ["iso_house_green", ...at(17, 37)],
+    ["iso_market", ...at(37, 36)], ["iso_cottage_thatch", ...at(44, 47)],
   ],
   props: [
-    ["iso_well", 184, 184], ["iso_lamp", 140, 210], ["iso_lamp", 236, 146], ["iso_bench", 150, 152],
-    ["iso_pine", 6, 6], ["iso_pine", 40, 8], ["iso_oak", 300, 300], ["iso_pine", 360, 340], ["iso_oak", 20, 250],
-    ["iso_oak", 330, 120], ["iso_pine", 120, 350], ["iso_bush", 250, 100], ["iso_cart", 330, 205], ["iso_pine", 90, 300],
+    ["iso_well", u(28), u(33)], ["iso_lamp", u(22.5), u(25.5)], ["iso_lamp", u(34.5), u(25.5)], ["iso_lamp", u(22.5), u(31.5)],
+    ["iso_lamp", u(34.5), u(31.5)], ["iso_bench", u(24), u(33.5)], ["iso_bench", u(31), u(23)],
+    ["iso_pine", u(1), u(12)], ["iso_pine", u(15), u(2)], ["iso_oak", u(25), u(6)], ["iso_pine", u(37), u(4)],
+    ["iso_oak", u(20), u(48)], ["iso_pine", u(26), u(52)], ["iso_oak", u(52), u(36)], ["iso_pine", u(35), u(50)],
+    ["iso_oak", u(1), u(28)], ["iso_bush", u(12), u(24)], ["iso_bush", u(41), u(23)], ["iso_cart", u(48), u(32)],
+    ["iso_oak", u(54), u(54)], ["iso_pine", u(2), u(54)], ["iso_bush", u(36), u(46)],
   ],
-  start: [40, 186],
-  portal: { at: [372, 186], to: "evil", arrive: [30, 190], label: "To the Dark Town" },
+  start: [u(3), u(28.5)],
+  portal: { at: [u(54.5), u(28.5)], to: "evil", arrive: [u(3), u(28.5)], label: "To the Dark Town" },
   npcs: [
-    { who: "merchant", at: [150, 180], say: "Fresh bread! Well... yesterday's bread." },
-    { who: "maid", at: [200, 210], say: "The dark town lies east, past the glowing gate." },
-    { who: "guard", at: [300, 186], say: "The necromancer raises the dead each night. End him, hero!" },
-    { who: "sage", at: [100, 120], say: "Slimes love the lakeshore. Mind your step." },
-    { who: "catfolk", at: [250, 250], say: "Mrrow. Swing with J or Space." },
+    { who: "merchant", at: [u(47.5), u(42)], say: "Fresh bread! Well... yesterday's bread." },
+    { who: "maid", at: [u(26), u(29)], say: "The dark town lies east, past the glowing gate." },
+    { who: "guard", at: [u(51), u(26)], say: "The necromancer raises the dead each night. End him, hero!" },
+    { who: "sage", at: [u(8), u(11)], say: "Slimes love the lakeshore. Mind your step." },
+    { who: "catfolk", at: [u(18), u(24)], say: "Mrrow. Swing with J or Space." },
   ],
   enemies: [
-    { kind: "slime", at: [140, 290] }, { kind: "slime_blue", at: [170, 245] }, { kind: "slime", at: [200, 330] },
-    { kind: "slime_red", at: [300, 60] }, { kind: "bat", at: [340, 30] },
+    { kind: "slime", at: [u(19), u(44)] }, { kind: "slime_blue", at: [u(15), u(42.5)] }, { kind: "slime", at: [u(21), u(52)] },
+    { kind: "slime_red", at: [u(44), u(9)] }, { kind: "bat", at: [u(50), u(4)] }, { kind: "slime_blue", at: [u(48), u(12)] },
   ],
 }
 
-// ---------- the dark town: black flagstone roads, a lava rift, poison pools, a cathedral ----------
+// ---------- the dark town: a black road, the cathedral square, a lava rift, poison pools, a graveyard ----------
 const evil = {
   title: "Gravenspire",
   key: { a: "ash", s: "flag", l: "lava", x: "poison" },
   corners: grid("a", (x, y) => {
-    if (Math.abs(x - y * 0.55 - 9) < 1.3 && y >= 14) return "l"                  // lava rift, south
-    if ((x - 19) ** 2 + (y - 18) ** 2 <= 5) return "x"                           // poison pool
-    if ((x - 5) ** 2 + (y - 4) ** 2 <= 3) return "x"
-    if (y >= 11 && y <= 12) return "s"                                           // the black road, west to east
-    if (x >= 14 && x <= 18 && y >= 4 && y <= 11) return "s"                      // cathedral square
+    if (Math.abs(x - y * 0.55 - 18) < 2.2 && y >= 34) return "l"                 // lava rift, south
+    if ((x - 50) ** 2 + (y - 46) ** 2 <= 10) return "x"                          // poison pools
+    if ((x - 10) ** 2 + (y - 8) ** 2 <= 6) return "x"
+    if (y >= 27 && y <= 30) return "s"                                           // the black road, west to east
+    if (x >= 29 && x <= 47 && y >= 10 && y <= 27) return "s"                     // cathedral square
     return null
   }),
   buildings: [
-    ["iso_dark_cathedral", ...at(13.5, 1)], ["iso_dark_spire", ...at(10, 4)], ["iso_dark_spire", ...at(20, 5)],
-    ["iso_dark_house", ...at(3, 7)], ["iso_dark_house_red", ...at(6, 13.5)], ["iso_dark_house", ...at(15, 14)],
-    ["iso_dark_tower", ...at(21, 13.5)], ["iso_dark_crypt", ...at(1.5, 15.5)], ["iso_dark_house_red", ...at(9, 7)],
+    ["iso_dark_cathedral", ...at(31.5, 1)], ["iso_dark_spire", ...at(24, 6)], ["iso_dark_spire", ...at(49, 6)],
+    ["iso_dark_house", ...at(6, 16)], ["iso_dark_house_red", ...at(14, 18)], ["iso_dark_house", ...at(17, 8)],
+    ["iso_dark_house_red", ...at(14, 34)], ["iso_dark_house", ...at(46, 33)], ["iso_dark_tower", ...at(33, 44)],
+    ["iso_dark_crypt", ...at(4, 43)],
   ],
   props: [
-    ["iso_grave", 40, 300], ["iso_grave", 60, 296], ["iso_grave", 80, 300], ["iso_grave", 50, 330], ["iso_grave", 74, 334],
-    ["iso_dead_tree", 20, 40], ["iso_dead_tree", 300, 300], ["iso_dead_tree", 120, 340], ["iso_dead_tree", 350, 60],
-    ["iso_brazier", 222, 140], ["iso_brazier", 282, 140], ["iso_brazier", 150, 170], ["iso_brazier", 150, 210],
-    ["iso_skullpike", 100, 170], ["iso_skullpike", 100, 210], ["iso_skullpike", 330, 170], ["iso_skullpike", 330, 210],
+    ["iso_grave", u(4), u(51)], ["iso_grave", u(7), u(51)], ["iso_grave", u(10), u(51)], ["iso_grave", u(5.5), u(54)],
+    ["iso_grave", u(8.5), u(54)], ["iso_grave", u(12), u(46)], ["iso_grave", u(12), u(49)],
+    ["iso_dead_tree", u(2), u(3)], ["iso_dead_tree", u(40), u(52)], ["iso_dead_tree", u(26), u(46)], ["iso_dead_tree", u(53), u(20)],
+    ["iso_dead_tree", u(2), u(36)], ["iso_dead_tree", u(30), u(38)],
+    ["iso_brazier", u(28.5), u(25.5)], ["iso_brazier", u(47.5), u(25.5)], ["iso_brazier", u(28.5), u(11)], ["iso_brazier", u(47.5), u(11)],
+    ["iso_skullpike", u(12), u(26.3)], ["iso_skullpike", u(12), u(31.3)], ["iso_skullpike", u(22), u(26.3)], ["iso_skullpike", u(22), u(31.3)],
   ],
-  start: [30, 190],
-  portal: { at: [8, 190], to: "village", arrive: [350, 186], label: "Back to the village" },
+  start: [u(3), u(28.5)],
+  portal: { at: [u(1.2), u(28.5)], to: "village", arrive: [u(52), u(28.5)], label: "Back to the village" },
   npcs: [],
   enemies: [
-    { kind: "skeleton", at: [130, 190] }, { kind: "skeleton", at: [200, 200] }, { kind: "ghost", at: [70, 320] },
-    { kind: "bat", at: [160, 80] }, { kind: "bat", at: [300, 260] }, { kind: "cultist", at: [240, 180] },
-    { kind: "cultist", at: [250, 120] }, { kind: "skeleton", at: [320, 330] }, { kind: "ghost", at: [340, 250] },
-    { kind: "necromancer", at: [256, 96], boss: true },
+    { kind: "skeleton", at: [u(16), u(28.5)] }, { kind: "skeleton", at: [u(24), u(29)] }, { kind: "ghost", at: [u(9), u(48)] },
+    { kind: "bat", at: [u(34), u(16)] }, { kind: "bat", at: [u(20), u(40)] }, { kind: "cultist", at: [u(34), u(24)] },
+    { kind: "cultist", at: [u(42), u(18)] }, { kind: "skeleton", at: [u(40), u(50)] }, { kind: "ghost", at: [u(52), u(40)] },
+    { kind: "skeleton", at: [u(38), u(28.5)] }, { kind: "cultist", at: [u(20), u(15)] },
+    { kind: "necromancer", at: [u(38.5), u(14)], boss: true },
   ],
 }
 

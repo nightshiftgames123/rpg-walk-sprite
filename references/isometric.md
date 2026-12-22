@@ -34,6 +34,14 @@ For game engines: `node tilesets/export_iso.js` writes tilesets/iso/ with a Tile
 
 Every building is a few lines in rpgisotown.px.js, so a new roof color, an extra floor or more windows is a small edit. Preview: docs/iso_town.png.
 
+## Big buildings: scale
+
+Buildings can be drawn bigger, so characters fit their doors. Set `globalThis.ISO_CFG = { scale: 5, treeScale: 3, propScale: 2 }` before including the iso libs (or give one building `scale` in its options). At scale 5 a door is about 45 px tall, a little taller than a 42 px character.
+- Shapes grow with the scale. Bricks, stones, shingles, planks and plaster keep a fine pixel size, and window frames, beams and edges stay about 2 px thick, so a big building has more detail rather than bigger pixels.
+- Props marked `prop: true` (well, lamp, bench, cart, bush, grave, brazier, skull pike) use `propScale`; trees (`prop: "tree"`) use `treeScale`.
+- `ISO_ANCHOR[name]` gains `S`. The footprint in map units is `X * S` by `Y * S`, and `smoke` lists the chimney tops in px from the footprint corner, so a game can draw its own smoke. Scaled buildings get no `_live` versions.
+- Big maps: `isoMap(name, { corners, key, tiles: true })` makes no scene. It fills `ISO_TILES[name]` with the tile name of every cell (row by row), and a game draws the tiles on screen itself.
+
 ## The evil town in isometric (rpgisodark.px.js)
 
 Include after rpgisotown and rpgisoground.
@@ -43,5 +51,5 @@ Include after rpgisotown and rpgisoground.
 
 ## A playable iso game: demos/isoquest/
 
-Iso Quest puts characters on these maps: a village and the dark town, villagers who talk, monsters and cultists, a necromancer boss, and one hero to move and fight with. `demos/isoquest/layout.js` holds the maps, `build.js` turns them into sprite sheets and data (`console.log("ANCHORS" + JSON.stringify(ISO_ANCHOR))` in the .px.js hands the building anchors to the build), and `game.js` shows how to draw characters among iso buildings: sort buildings by their front corner (wx + wy + X + Y) and draw each character after the last building it overlaps on screen and stands in front of (x >= wx + X or y >= wy + Y).
+Iso Quest puts characters on these maps, with buildings at scale 5 so the hero can walk up to the doors: a village and the dark town, villagers who talk, monsters and cultists, a necromancer boss, and one hero to move and fight with. `demos/isoquest/layout.js` holds the maps, `build.js` turns them into tile and character sheets, one image per building, and data (`console.log("TILES" + ...)` and `console.log("ANCHORS" + ...)` in the generated .px.js hand the tile grid and the anchors to the build), and `game.js` shows how to draw characters among iso buildings: sort buildings by their front corner (wx + wy + X + Y) and draw each character after the last building it overlaps on screen and stands in front of (x >= wx + X or y >= wy + Y).
 
