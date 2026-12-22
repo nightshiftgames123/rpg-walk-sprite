@@ -180,6 +180,7 @@ function render() {
   for (const it of items) {
     if (it.x > VW || it.y > VH || it.x + it.f[3] < 0 || it.y + it.f[4] < -60) { it.after.sort(order).forEach(drawEnt); continue }
     drawFrame(it.f, it.x, it.y)
+    for (const f of it.t.flags) flag(it.cx + f.x, it.cy + f.y, f.m, f.ramp)
     for (const [sx, sy] of it.t.smoke) smoke(it.cx + sx, it.cy + sy, it.t.wx + sx)
     it.after.sort(order).forEach(drawEnt)
   }
@@ -214,6 +215,16 @@ function render() {
   if (banner && banner.t > now) text(banner.text, VW / 2, 40, banner.big ? 14 : 11, banner.col || "#fff3d0")
   if (now < 7) text(isTouch ? "Drag on the left to move, tap the right to attack" : "Arrows / WASD to move, Space or J to attack", VW / 2, VH - 24, 6, "#c8c0b0")
   if (player.state === "dead") text("You fell...", VW / 2, VH / 2, 12, "#ff8070")
+}
+
+// a flag: a wave runs down the cloth from the pole, drawn in blocks of m px
+function flag(x, y, m, ramp) {
+  const ph = now * 5
+  for (let i = 0; i < 7; i++) {
+    const s = Math.sin(i * 0.9 - ph), wy = Math.round(s * (0.3 + i * 0.18))
+    g.fillStyle = ramp[s > 0.3 ? 4 : s < -0.4 ? 2 : 3]
+    g.fillRect(Math.round(x + i * m), Math.round(y + wy * m), m, (3 - (i > 5 ? 1 : 0)) * m)
+  }
 }
 
 // chimney smoke: puffs rise, drift with the wind, grow and thin out

@@ -91,7 +91,7 @@ for (const [name, m] of Object.entries(MAPS)) {
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) flags.push(tile(x, y, BLOCK) ? 1 : tile(x, y, HURT) ? 2 : 0)
   const things = [...m.buildings, ...m.props].map(([n, wx, wy]) => {
     const A = anchors[n]
-    return { s: n, wx, wy, X: A.X * A.S, Y: A.Y * A.S, ox: A.ox, oy: A.oy, smoke: A.smoke || [] }
+    return { s: n, wx, wy, X: A.X * A.S, Y: A.Y * A.S, ox: A.ox, oy: A.oy, smoke: A.smoke || [], flags: A.flags || [] }
   })
   data.maps[name] = { ...m, corners: undefined, key: undefined, buildings: undefined, props: undefined, things, flags, tiles: tiles["ground_" + name] }
 }
